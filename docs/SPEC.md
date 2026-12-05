@@ -1,58 +1,55 @@
-# Short spec (JSON)
+# Shorts Factory scene specification
 
-One JSON object. The renderer turns it into a 1080x1920 MP4 of about 43 seconds with voice, captions, music and sound effects.
-**Target: 8 to 10 scenes, 105 to 125 words of narration in total.** Every scene has `say` (what the voice says during that scene)
-and a `type` (what is drawn). Scene length = length of its narration, so there are no timings to write.
+Every render is a 1080x1920 MP4 with narration, captions, music and sound effects. A spec contains 8-10 scenes and roughly 105-125 narration words for a 40-45 second Short. Each scene needs a spoken `say` line and a `type`.
 
-## Top level
+## Shared top-level fields
 ```json
-{
-  "title": "Why do cats always land on their feet?",
-  "description": "One or two sentences for the video description.",
-  "hashtags": ["cats", "science", "animals"],
-  "theme": "bright",
-  "mood": "upbeat",
-  "voice": "",
-  "scenes": [ ... ]
-}
+{"title":"Movie title","description":"Short description","hashtags":["minecraft","story"],"theme":"night","mood":"dark","voice":"am_michael","target_seconds":43,"scenes":[]}
 ```
-- `theme`: `bright` (sky blue, default), `night` (dark purple), `sunset`, `paper` (cream, dark text), `mint` (dark green).
-- `mood` (music): `chill`, `upbeat`, `dark`, `none`.
-- `voice` (optional): Kokoro voice like `am_michael` (default), `af_heart`, `bf_emma`, `bm_george`, or an edge-tts voice like `en-US-AndrewNeural`.
-- `target_seconds` (optional, default 43): the voice speed is adjusted to land near this.
-
-## Every scene
-- `say` (required): the narration for this scene, one to three short sentences. Plain spoken English. No emoji, no stage directions.
-- `type`: one of `hero stage number versus chart list flow timeline title`.
-- `tr` (optional): transition out: `whip`, `zoom`, `cut`.
-- `scenery` (optional): `clouds`, `hills`, `city`, `stars`, `none`.
+Theme: `bright|night|sunset|paper|mint`. Mood: `chill|upbeat|dark|none`. Voice is an optional Kokoro/edge-tts voice.
 
 ## Scene types
-**hero**: one huge emoji with a label. `{"type":"hero","emoji":"🐱","label":"max 4 words","sub":"optional","orbit":["💥","🌀"],"enter":"pop|fall|zoom"}`
+- `hero`: oversized emoji/title scene.
+- `stage`: stick-figure explainer scene with emoji props.
+- `minecraft`: cinematic Minecraft-inspired voxel scene; this is a procedural Canvas 2D/isometric renderer, not the Minecraft game engine or full 3D.
+- `number`, `versus`, `chart`, `list`, `flow`, `timeline`, `title`: existing explainer scenes.
 
-**stage**: stick people and emoji props on a stage. Up to 3 actors and 5 props.
-`{"type":"stage","scenery":"hills","label":"optional headline",
-  "actors":[{"color":"red|blue|yellow|green|navy|purple","emotion":"happy|excited|shocked|sad|smug|scared|confused|angry|dizzy|cool|neutral|laugh|sleepy",
-             "action":"idle|walk|run|wave|cheer|jump|shock|point|shrug|think|fall|dance","x":0.5,"bubble":"short text or one emoji","hat":"none|bandana|sailor|captain"}],
-  "props":[{"emoji":"🏢","x":0.8,"y":0.5,"size":260,"anim":"pop|fall|rise|bounce|float|spin|shake|slide|grow|pulse","layer":"back"}]}`
-`x` and `y` run 0 to 1 across the stage. Use `layer:"back"` for scenery props that sit behind the actors.
+## Universal Minecraft scene
+Use `type:"minecraft"` whenever the request is a Minecraft movie, story, cinematic, build, adventure or scene. The environment is descriptive rather than a locked genre. A single film may mix any locations and moods: village, forest, desert, snowy mountain, ocean, underwater ruin, cave, ancient city, castle, modern city, laboratory, spaceship, Nether-like world, End-like world, or invented worlds.
 
-**number**: a count-up. `{"type":"number","value":2400,"from":0,"decimals":0,"prefix":"","suffix":" km","label":"what it measures","emoji":"🌍"}`.
-With `"suffix":"%"` a progress ring is drawn.
+Example:
+```json
+{
+  "say":"The signal led Steve beyond the city, into a forest no map had ever shown.",
+  "type":"minecraft",
+  "environment":"jungle",
+  "weather":"rain",
+  "fog_color":"rgba(12,30,25,.4)",
+  "light_color":"rgba(115,220,190,.25)",
+  "particles":35,
+  "seed":12,
+  "actors":[{"kind":"steve","x":0,"z":2,"action":"walk","scale":1}],
+  "structures":[{"x":-3,"y":0,"z":4,"width":5,"height":4,"depth":4,"material":"moss","hollow":true}],
+  "blocks":[{"x":0,"y":4,"z":3,"material":"glowstone","light":1.4}],
+  "props":[{"x":2,"y":1,"z":2,"material":"amethyst","size":48}]
+}
+```
 
-**versus**: two cards. `{"type":"versus","title":"optional","left":{"emoji":"🐱","label":"cat","value":"fast","sub":"optional"},"right":{...},"winner":"left|right"}`
+### Minecraft fields
+- `environment`: descriptive world label. Built-in atmosphere presets include `plains`, `forest`, `jungle`, `desert`, `snow`, `ocean`, `city`, `castle`, `deep_dark`, `nether`, and `end`. Unknown labels still render using a neutral sky/ground fallback; use custom colors and blocks to define them.
+- `actors`: up to 12 voxel actors. Each can have `kind` (e.g. steve, alex, warden, creeper, enderman or a descriptive custom kind), `x`, `z`, `scale`, `action`, `skin`, `shirt`, `pants`, `dark`.
+- `blocks`: up to 320 individually placed voxel blocks with `x,y,z,material` or `color`, optional `size`, `light`, `alpha`.
+- `structures`: up to 16 block-built box structures with `x,y,z,width,height,depth,material,block_size,hollow`.
+- `props`: up to 40 extra placed blocks/props with `x,y,z,material|color,size`.
+- `weather`: descriptive weather such as rain, snow, ash, spores; `particles` controls density (0-100), `particle_color` changes particle color.
+- `light_color`, `light_x`, `light_y`, `fog_color`, `ground_color`, `seed`: per-scene art direction controls.
 
-**chart**: `{"type":"chart","kind":"bar|line","title":"...","labels":["2019","2020"],"values":[10,25],"unit":"%","prefix":"","emoji":"📈","highlight":1}` (up to 8 values; use only real numbers you are sure of).
+Materials: grass, dirt, stone, cobblestone, moss, sand, sandstone, snow, ice, water, prismarine, deepslate, sculk, wood, dark_wood, leaves, brick, quartz, gold, copper, obsidian, netherrack, endstone, glass, lava, glowstone, redstone, iron, emerald, amethyst. Any hex color is also accepted.
 
-**list**: up to 4 cards. `{"type":"list","title":"optional","items":[{"emoji":"1️⃣","text":"max ~9 words"}]}`
-**flow**: same items, joined by arrows (cause then effect). **timeline**: items use `"when":"1969"` instead of a number badge.
-
-**title**: big kinetic text, good for the hook and the payoff. `{"type":"title","text":"Cats don't have luck. They have *physics*.","emoji":"🐾","sub":"optional"}`. Words wrapped in `*asterisks*` are highlighted.
-
-## Writing rules for a good Short
-1. Scene 1 is the hook: a striking image (`hero` or `stage`) and a line that makes the viewer need the answer. No greetings, no "welcome".
-2. Scenes 2 to 8 each add ONE new fact or step. Alternate scene types so no two in a row look the same.
-3. Last scene pays off the hook (`title` works well). No "like and subscribe".
-4. Spoken style: short sentences, concrete words, numbers written the way you would say them ("about three tenths of a second").
-5. Only facts you are sure of. Do not invent statistics. Hedge theories ("scientists think").
-6. Emoji must be real single emoji. Pick ones that clearly show the thing (🐱 not ✨ for a cat).
+## Movie direction rules
+1. Design each scene from the story beat, not from a fixed template. Change location, time of day, palette, weather, scale and composition when the story calls for it.
+2. Preserve character continuity by reusing the same actor description and colors across scenes. Characters may move between different worlds.
+3. Build important landmarks with structures and blocks; don't rely on the environment preset alone.
+4. Use a mix of wide establishing shots, low-angle reveals, close character moments and dramatic silhouettes. Narration should match what is visible.
+5. Make transitions purposeful; vary scene composition and avoid repeating the same camera layout.
+6. Minecraft visual fidelity is block-based and stylized. The current renderer is procedural 2.5D/isometric Canvas, not true real-time 3D, skeletal animation, or an in-game Minecraft capture pipeline.
