@@ -14,6 +14,55 @@ RES_Y = int(os.environ.get("BLENDER_RES_Y", "1280"))
 def run(cmd, **kwargs):
     return subprocess.run([str(x) for x in cmd], check=True, **kwargs)
 
+def _run_streaming(cmd, cwd: Path, env: dict):
+    """Stream Blender output into Actions logs while retaining it for fallback detection."""
+    proc = subprocess.Popen(
+        [str(x) for x in cmd],
+        cwd=cwd,
+        env=env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        bufsize=1,
+    )
+    output = []
+    assert proc.stdout is not None
+    for line in proc.stdout:
+        print(line, end="", flush=True)
+        output.append(line)
+    return proc.wait(), "".join(output)
+
+
+def _run_blender_with_fallback(cmd, cwd: Path, env: dict, out_dir: Path):
+    """Retry without OIDN if Blender was compiled without OpenImageDenoiser."""
+    code, output = _run_streaming(cmd, cwd, env)
+    if code == 0:
+        return
+
+    if "Build without OpenImageDenoiser" not in output:
+        raise subprocess.CalledProcessError(code, cmd)
+
+    print(
+        "[3D] This Blender build has no OpenImageDenoiser. "
+        "Retrying with Cycles denoising disabled and more samples.",
+        flush=True,
+    )
+    for clip in out_dir.glob("scene_*.mp4"):
+        try:
+            clip.unlink()
+        except OSError:
+            pass
+
+    fallback_env = env.copy()
+    fallback_env["BLENDER_DENOISE"] = "0"
+    current_samples = int(fallback_env.get("BLENDER_SAMPLES", "16"))
+    fallback_samples = int(fallback_env.get("BLENDER_FALLBACK_SAMPLES", "32"))
+    fallback_env["BLENDER_SAMPLES"] = str(max(current_samples, fallback_samples))
+    retry_code, _ = _run_streaming(cmd, cwd, fallback_env)
+    if retry_code != 0:
+        raise subprocess.CalledProcessError(retry_code, cmd)
+
+
 
 def _write_timeline(scenes, spans, path: Path):
     timeline = []
@@ -48,7 +97,7 @@ def render_blender(spec_path: Path, scenes, spans, work_dir: Path, total_duratio
     env.setdefault("BLENDER_RES_Y", "1280")
     env.setdefault("BLENDER_SAMPLES", "8")
     print("Starting Blender 3D renderer:", " ".join(map(str, cmd)))
-    run(cmd, cwd=root, env=env)
+    _run_blender_with_fallback(cmd, cwd=root, env=env, out_dir=out_dir)
 
     clips = [out_dir / f"scene_{i:02d}.mp4" for i in range(len(scenes))]
     missing = [str(p) for p in clips if not p.exists() or p.stat().st_size < 50_000]

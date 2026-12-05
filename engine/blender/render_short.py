@@ -254,8 +254,10 @@ def add_area(name, loc, power, color, size, target=(0, 0, 1.8)):
 def setup_render(scene, bg, frame_count):
     scene.render.engine = 'CYCLES'
     scene.cycles.samples = SAMPLES
-    scene.cycles.use_denoising = True
+    denoise_setting = os.environ.get("BLENDER_DENOISE", "1").strip().lower()
+    scene.cycles.use_denoising = denoise_setting not in ("0", "false", "off", "no")
     scene.cycles.device = 'CPU'
+    print("[3D] Cycles denoising:", "enabled" if scene.cycles.use_denoising else "disabled", flush=True)
     if hasattr(scene.cycles, "use_adaptive_sampling"):
         scene.cycles.use_adaptive_sampling = True
         scene.cycles.adaptive_threshold = 0.025
