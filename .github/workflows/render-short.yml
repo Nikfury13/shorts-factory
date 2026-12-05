@@ -64,7 +64,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/shorts-factory/blender-5.2.5-linux-x64
-          key: blender-5.2.5-linux-x64-official-oidn
+          key: blender-5.2.5-linux-x64-official-mirror-oidn-v2
 
       - name: Install official Blender 5.2.5 LTS
         shell: bash
@@ -74,10 +74,31 @@ jobs:
           if [ ! -x "$blender_dir/blender" ]; then
             mkdir -p "$HOME/.cache/shorts-factory"
             archive="$RUNNER_TEMP/blender-5.2.5-linux-x64.tar.xz"
-            curl --fail --location --retry 5 --retry-all-errors \
-              "https://download.blender.org/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz" \
-              --output "$archive"
+            urls=(
+              "https://mirror.blender.org/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz"
+              "https://mirrors.ocf.berkeley.edu/blender/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz"
+              "https://mirror.nju.edu.cn/blender/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz"
+            )
+            downloaded=false
+            for url in "${urls[@]}"; do
+              echo "Trying Blender mirror: $url"
+              if curl --fail --location --retry 2 --retry-all-errors --connect-timeout 30 --max-time 1800 \
+                --output "$archive" "$url"; then
+                archive_size="$(stat -c%s "$archive")"
+                if [ "$archive_size" -gt 100000000 ] && xz -t "$archive"; then
+                  downloaded=true
+                  break
+                fi
+                echo "Downloaded file was incomplete or not a valid XZ archive ($archive_size bytes)." >&2
+              fi
+              rm -f "$archive"
+            done
+            if [ "$downloaded" != true ]; then
+              echo "Could not download a valid Blender 5.2.5 archive from any configured mirror." >&2
+              exit 1
+            fi
             tar -xJf "$archive" -C "$HOME/.cache/shorts-factory"
+            rm -f "$archive"
           fi
           echo "$blender_dir" >> "$GITHUB_PATH"
           echo "BLENDER_BIN=$blender_dir/blender" >> "$GITHUB_ENV"
