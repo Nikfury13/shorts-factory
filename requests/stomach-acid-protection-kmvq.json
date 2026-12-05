@@ -1,7 +1,13 @@
 {
   "title": "Why Doesn't Stomach Acid Digest Your Stomach?",
   "description": "Stomach acid can corrode metal, yet your stomach survives it. A quick visual look at the mucus, bicarbonate and constant repair that protect the lining.",
-  "hashtags": ["science", "biology", "health", "stomach", "didyouknow"],
+  "hashtags": [
+    "science",
+    "biology",
+    "health",
+    "stomach",
+    "didyouknow"
+  ],
   "theme": "night",
   "mood": "dark",
   "voice": "am_michael",
@@ -20,7 +26,15 @@
       "particles": 25,
       "headline": "ACID VS. METAL",
       "elements": [
-        { "object": "gear", "x": 0, "y": 0.9, "z": 0, "size": 0.45, "rotation": 20, "color": "#B8BEC6" }
+        {
+          "object": "gear",
+          "x": 0,
+          "y": 0.9,
+          "z": 0,
+          "size": 0.45,
+          "rotation": 20,
+          "color": "#B8BEC6"
+        }
       ],
       "say": "Stomach acid can eat away at metal. So why doesn't it eat you?",
       "tr": "whip"
@@ -56,7 +70,15 @@
       "color": "#F2A33A",
       "particles": 30,
       "elements": [
-        { "object": "cell", "x": 0, "y": -0.9, "z": 0, "size": 1.2, "rotation": 0, "color": "#E58AA0" }
+        {
+          "object": "cell",
+          "x": 0,
+          "y": -0.9,
+          "z": 0,
+          "size": 1.2,
+          "rotation": 0,
+          "color": "#E58AA0"
+        }
       ],
       "say": "That gel acts as a shield, keeping acid droplets from reaching the cells.",
       "tr": "whip"
@@ -71,7 +93,15 @@
       "glow": true,
       "headline": "BICARBONATE",
       "elements": [
-        { "object": "sphere", "x": 0.9, "y": 0.3, "z": 0, "size": 0.35, "rotation": 0, "color": "#F2A33A" }
+        {
+          "object": "sphere",
+          "x": 0.9,
+          "y": 0.3,
+          "z": 0,
+          "size": 0.35,
+          "rotation": 0,
+          "color": "#F2A33A"
+        }
       ],
       "say": "Cells beneath it release bicarbonate, which neutralizes acid close to the surface.",
       "tr": "zoom"
@@ -124,11 +154,19 @@
       "particles": 20,
       "callout": "AROUND THE CLOCK",
       "elements": [
-        { "object": "gear", "x": 0, "y": 0.9, "z": 0, "size": 0.45, "rotation": 20, "color": "#B8BEC6" }
+        {
+          "object": "gear",
+          "x": 0,
+          "y": 0.9,
+          "z": 0,
+          "size": 0.45,
+          "rotation": 20,
+          "color": "#B8BEC6"
+        }
       ],
       "say": "A bolt has no defenses. Your stomach has three: mucus, bicarbonate, and constant repair.",
       "tr": "whip"
     }
-  ]
+  ],
+  "render_revision": 2
 }
-
