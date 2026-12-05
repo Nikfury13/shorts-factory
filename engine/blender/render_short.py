@@ -9,6 +9,8 @@ import json
 import math
 import os
 import random
+import subprocess
+import glob
 import sys
 from mathutils import Vector
 
@@ -267,16 +269,12 @@ def setup_render(scene, bg, frame_count):
     scene.render.fps = FPS
     scene.frame_start = 1
     scene.frame_end = max(2, frame_count)
-    scene.render.image_settings.file_format = 'FFMPEG'
-    scene.render.ffmpeg.format = 'MPEG4'
-    scene.render.ffmpeg.codec = 'H264'
-    scene.render.ffmpeg.constant_rate_factor = 'MEDIUM'
-    scene.render.ffmpeg.ffmpeg_preset = 'GOOD'
-    scene.render.ffmpeg.gopsize = FPS
-    try: scene.render.ffmpeg.audio_codec = 'NONE'
-    except Exception: pass
+    # Blender 5.2 removed the legacy FFMPEG value from ImageFormatSettings.
+    # Render PNG frame sequences and encode each scene using the system FFmpeg.
+    scene.render.image_settings.file_format = 'PNG'
     scene.render.image_settings.color_mode = 'RGB'
-    scene.render.filepath = os.path.join(OUT_DIR, "segment_000.mp4")
+    scene.render.image_settings.color_depth = '8'
+    scene.render.filepath = os.path.join(OUT_DIR, "frame_####")
     scene.view_settings.view_transform = 'AgX'
     scene.view_settings.look = 'AgX - Medium High Contrast'
     scene.view_settings.exposure = 0
@@ -1323,11 +1321,17 @@ def render_one(sc, idx, duration, clip_duration, out_path):
     # Focus and depth-of-field for product style, mild enough not to blur text.
     cam.data.dof.use_dof = False
     setup_compositor(scene, bool(sc.get('hot') or sc.get('heat') or sc.get('glow')))
-    # Blender appends the configured container extension when enabled.
+    # Blender 5.2 no longer exposes 'FFMPEG' as an ImageFormatSettings
+    # enum. Render an image sequence, then encode it with the system FFmpeg.
     render_stem = os.path.splitext(out_path)[0]
-    scene.render.filepath = render_stem
+    frame_prefix = render_stem + "_frame_"
+    frame_count = frame_at(clip_duration)
+    scene.render.image_settings.file_format = 'PNG'
+    scene.render.image_settings.color_mode = 'RGB'
+    scene.render.image_settings.color_depth = '8'
+    scene.render.use_file_extension = True
+    scene.render.filepath = frame_prefix + "####"
     scene.frame_set(1)
-    bpy.context.scene.render.filepath = render_stem
     # Set motion interpolation to smooth ease-in/out.
     for obj2 in scene.objects:
         if obj2.animation_data and obj2.animation_data.action:
@@ -1336,6 +1340,40 @@ def render_one(sc, idx, duration, clip_duration, out_path):
                     kp.interpolation = 'BEZIER'
     print("[3D] Rendering scene %d/%d (%s / %s) for %.2fs -> %s" % (idx + 1, len(TIMELINE), obj_type, sc.get('environment', 'studio'), clip_duration, out_path), flush=True)
     bpy.ops.render.render(animation=True)
+
+    rendered = sorted(glob.glob(frame_prefix + "*.png"))
+    if len(rendered) != frame_count:
+        raise RuntimeError(
+            "Blender produced %d PNG frames; expected %d for scene %02d"
+            % (len(rendered), frame_count, idx)
+        )
+
+    ffmpeg_bin = os.environ.get("FFMPEG_BIN", "ffmpeg")
+    encode_cmd = [
+        ffmpeg_bin, "-y", "-v", "error",
+        "-framerate", str(FPS),
+        "-start_number", "1",
+        "-i", frame_prefix + "%04d.png",
+        "-frames:v", str(frame_count),
+        "-an",
+        "-c:v", "libx264",
+        "-preset", os.environ.get("BLENDER_ENCODE_PRESET", "veryfast"),
+        "-crf", os.environ.get("BLENDER_ENCODE_CRF", "18"),
+        "-pix_fmt", "yuv420p",
+        "-movflags", "+faststart",
+        out_path,
+    ]
+    print("[3D] Encoding PNG sequence with FFmpeg -> %s" % out_path, flush=True)
+    subprocess.run(encode_cmd, check=True)
+    if not os.path.exists(out_path) or os.path.getsize(out_path) < 50_000:
+        raise RuntimeError("FFmpeg did not create a valid scene clip: " + out_path)
+
+    # Remove temporary frame sequences after a verified scene encode.
+    for frame_path in rendered:
+        try:
+            os.remove(frame_path)
+        except OSError:
+            pass
 
 
 for idx, (sc, timing) in enumerate(zip(SPEC['scenes'], TIMELINE)):
