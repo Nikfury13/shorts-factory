@@ -1,0 +1,6 @@
+{
+  "name": "shorts-factory",
+  "private": true,
+  "description": "Frame renderer for the Shorts Factory (Playwright + Chromium).",
+  "dependencies": { "playwright": "1.49.1" }
+}

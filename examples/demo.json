@@ -1,0 +1,28 @@
+{
+  "title": "Why do cats always land on their feet?",
+  "description": "The righting reflex, explained in 40 seconds.",
+  "hashtags": ["cats", "science", "animals", "shorts"],
+  "theme": "bright",
+  "mood": "upbeat",
+  "scenes": [
+    {"type": "hero", "emoji": "🐱", "label": "cats land on their feet", "orbit": ["💥", "🌀", "🤯"], "enter": "fall",
+     "say": "Drop a cat upside down, and it almost always lands on its feet. How?"},
+    {"type": "stage", "scenery": "clouds", "actors": [{"color": "blue", "emotion": "confused", "action": "think", "bubble": "🐈"}],
+     "props": [{"emoji": "🏢", "x": 0.82, "y": 0.5, "size": 300, "layer": "back"}, {"emoji": "🐱", "x": 0.3, "y": 0.12, "size": 190, "anim": "fall"}],
+     "say": "It is not magic, and it is not nine lives. It is physics."},
+    {"type": "number", "emoji": "⏱️", "value": 0.3, "decimals": 1, "suffix": " s", "label": "to flip over", "from": 0,
+     "say": "A falling cat can turn itself around in about three tenths of a second."},
+    {"type": "flow", "title": "the righting reflex",
+     "items": [{"emoji": "👀", "text": "Eyes and ears sense which way is up"}, {"emoji": "🔄", "text": "Head twists to face down"}, {"emoji": "🐾", "text": "Body follows, legs reach out"}],
+     "say": "First, the inner ear senses which way is up. The head turns. Then the spine twists, one half at a time."},
+    {"type": "versus", "left": {"emoji": "🐱", "label": "cat spine", "value": "very flexible"}, "right": {"emoji": "🧍", "label": "human spine", "value": "stiff"}, "winner": "left",
+     "say": "A cat has an extra flexible backbone, and no collarbone to lock its shoulders. So it can twist like nothing else."},
+    {"type": "chart", "kind": "bar", "title": "survival after falls", "labels": ["1st", "2nd", "3rd", "5th", "7th"], "values": [90, 94, 96, 95, 90], "unit": "%", "emoji": "🏥",
+     "say": "Vets have even seen that cats survive many high falls, though a fall can still hurt a lot."},
+    {"type": "stage", "scenery": "hills", "actors": [{"color": "green", "emotion": "excited", "action": "cheer"}, {"color": "red", "emotion": "shocked", "action": "shock"}],
+     "props": [{"emoji": "🐈", "x": 0.5, "y": 0.62, "size": 240, "anim": "bounce"}],
+     "say": "So the cat does not defy gravity. It just steers its body better than any other animal."},
+    {"type": "title", "text": "Cats don't have luck. They have *physics*.", "emoji": "🐾", "sub": "that's the whole trick",
+     "say": "Cats do not have luck. They have physics. Follow for more."}
+  ]
+}

@@ -1,0 +1,30 @@
+name: New Short
+description: Type a topic, get a finished MP4 (about 40-45 s, 1080x1920)
+title: "[short] "
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      description: One line, e.g. "Why do cats always land on their feet?"
+    validations:
+      required: false
+  - type: dropdown
+    id: look
+    attributes:
+      label: Look
+      options:
+        - bright
+        - night
+        - sunset
+        - paper
+        - mint
+      default: 0
+  - type: textarea
+    id: spec
+    attributes:
+      label: Paste a ready-made spec (optional)
+      description: If Claude (or you) already wrote the script JSON, paste it here and the topic is ignored. No AI key needed in that case.
+      render: json
+    validations:
+      required: false
