@@ -1,0 +1,144 @@
+{
+  "title": "The Last Signal",
+  "description": "A Minecraft-inspired cinematic journey across wildly different worlds.",
+  "hashtags": [
+    "minecraft",
+    "cinematic",
+    "story"
+  ],
+  "theme": "night",
+  "mood": "dark",
+  "target_seconds": 43,
+  "scenes": [
+    {
+      "say": "The last signal came from a city that had vanished overnight.",
+      "type": "minecraft",
+      "environment": "city",
+      "weather": "rain",
+      "light_color": "rgba(90,170,220,.28)",
+      "particles": 38,
+      "actors": [
+        {
+          "kind": "steve",
+          "x": 0,
+          "z": 2,
+          "action": "walk",
+          "scale": 1
+        }
+      ],
+      "structures": [
+        {
+          "x": -4,
+          "y": 0,
+          "z": 4,
+          "width": 3,
+          "height": 8,
+          "depth": 3,
+          "material": "stone",
+          "hollow": true
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 5,
+          "width": 4,
+          "height": 5,
+          "depth": 3,
+          "material": "brick"
+        }
+      ],
+      "blocks": [
+        {
+          "x": 0,
+          "y": 5,
+          "z": 4,
+          "material": "glowstone"
+        }
+      ]
+    },
+    {
+      "say": "Beneath the desert, he found a machine still counting down.",
+      "type": "minecraft",
+      "environment": "desert",
+      "weather": "ash",
+      "light_color": "rgba(245,160,75,.3)",
+      "particles": 22,
+      "actors": [
+        {
+          "kind": "steve",
+          "x": 0,
+          "z": 2,
+          "action": "idle",
+          "scale": 1
+        }
+      ],
+      "structures": [
+        {
+          "x": -3,
+          "y": 0,
+          "z": 3,
+          "width": 6,
+          "height": 5,
+          "depth": 5,
+          "material": "sandstone",
+          "hollow": true
+        }
+      ],
+      "props": [
+        {
+          "x": 0,
+          "y": 4,
+          "z": 3,
+          "material": "redstone",
+          "size": 55
+        }
+      ]
+    },
+    {
+      "say": "When the portal opened, something on the other side already knew his name.",
+      "type": "minecraft",
+      "environment": "end",
+      "weather": "void_dust",
+      "fog_color": "rgba(18,10,35,.58)",
+      "light_color": "rgba(160,90,255,.32)",
+      "particles": 48,
+      "actors": [
+        {
+          "kind": "steve",
+          "x": -2,
+          "z": 2,
+          "action": "run",
+          "scale": 1
+        },
+        {
+          "kind": "enderman",
+          "x": 2,
+          "z": 5,
+          "action": "idle",
+          "scale": 1.7
+        }
+      ],
+      "structures": [
+        {
+          "x": -1,
+          "y": 0,
+          "z": 5,
+          "width": 2,
+          "height": 7,
+          "depth": 1,
+          "material": "obsidian"
+        }
+      ],
+      "blocks": [
+        {
+          "x": 0,
+          "y": 4,
+          "z": 5,
+          "material": "amethyst",
+          "size": 60,
+          "light": 1.5
+        }
+      ]
+    }
+  ]
+}
