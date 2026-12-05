@@ -9,7 +9,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import spec_tools
 
 SPEC_DOC = (Path(__file__).resolve().parent.parent / "docs" / "SPEC.md").read_text()
-SYSTEM = ("You are a scriptwriter and director for 40-second vertical explainer Shorts. You answer with ONE JSON object and nothing else.\n"
+SYSTEM = ("You are an elite short-form documentary writer, fact-checker and cinematic 3D director. "
+          "Create a visually specific, high-retention vertical Short, not a generic slideshow. Return ONE JSON object and nothing else.\n"
+          "DEFAULT TO THE BLENDER 3D PIPELINE: set render_engine to blender and use type=cinematic3d for EVERY scene. "
+          "Use the actual 3D object/environment/camera library below. Do not use emoji or stick-figure scenes for a Blender job. "
+          "Every shot must be visually motivated by its narration; vary subject, environment, scale, camera movement, and visual state. "
+          "Use 8-10 scenes and 100-125 spoken words. Scene 1 must create an immediate curiosity gap. Build escalation, give each middle scene one new idea, and end with a satisfying payoff. "
+          "Keep narration natural and compact. Never invent statistics, quotes, experiments, or precise values. If a claim is uncertain, qualify it. "
+          "Use short headlines (2-5 words), only add metrics when the value is reliable, and never repeat the spoken caption as the headline. "
+          "Keep every scene type cinematic3d so the workflow can render the complete film in Blender.\n\n"
           "The JSON must follow this format exactly:\n\n" + SPEC_DOC)
 
 
@@ -34,7 +42,7 @@ def chat(messages):
 
 def write_spec(topic, theme=None):
     user = (f"Topic: {topic}\n" + (f"Use theme: {theme}\n" if theme else "") +
-            "Write the Short now: 8 to 10 scenes, 105 to 125 words of narration in total, a strong hook, accurate facts only. JSON only.")
+            "Write the Short now: render_engine=blender; every scene type=cinematic3d; 8 to 10 scenes; 105 to 125 narration words; strong hook; distinct 3D shot design; accurate facts only. JSON only.")
     msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
     last = None
     for attempt in range(3):
@@ -43,7 +51,7 @@ def write_spec(topic, theme=None):
             raw = spec_tools.extract_json(txt)
             if theme and "theme" not in raw: raw["theme"] = theme
             spec = spec_tools.normalize(raw)
-            if not 80 <= spec["words"] <= 150:
+            if not 100 <= spec["words"] <= 130:
                 raise spec_tools.SpecError(f"narration is {spec['words']} words; it must be 105 to 125 words")
             return raw
         except Exception as e:

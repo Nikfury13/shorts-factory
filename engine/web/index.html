@@ -6,6 +6,7 @@ body{margin:0;background:#000}</style></head><body>
 <script src="data.js"></script>
 <script src="lib.js"></script><script src="chars.js"></script>
 <script>
+// optional crisp emoji (Twemoji SVGs fetched by scripts/fetch_emoji.py); falls back to the system emoji font
 window.EMOJI_IMAGES = {};
 window.EMOJI_READY = Promise.all((SPEC.emojiFiles || []).map(([e, f]) => new Promise(res => { const im = new Image(); im.onload = () => { window.EMOJI_IMAGES[e] = im; res(); }; im.onerror = () => res(); im.src = 'emoji/' + f; })));
 </script>

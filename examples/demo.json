@@ -1,28 +1,145 @@
 {
-  "title": "Why do cats always land on their feet?",
-  "description": "The righting reflex, explained in 40 seconds.",
-  "hashtags": ["cats", "science", "animals", "shorts"],
+  "title": "What Happens If You Fill an Unbreakable Bottle?",
+  "description": "A visual thought experiment about compression, pressure and the limits of matter.",
+  "hashtags": [
+    "science",
+    "physics",
+    "whatif",
+    "animation"
+  ],
   "theme": "bright",
-  "mood": "upbeat",
+  "mood": "dark",
+  "voice": "am_michael",
+  "render_engine": "blender",
+  "target_seconds": 45,
+  "captions": true,
   "scenes": [
-    {"type": "hero", "emoji": "🐱", "label": "cats land on their feet", "orbit": ["💥", "🌀", "🤯"], "enter": "fall",
-     "say": "Drop a cat upside down, and it almost always lands on its feet. How?"},
-    {"type": "stage", "scenery": "clouds", "actors": [{"color": "blue", "emotion": "confused", "action": "think", "bubble": "🐈"}],
-     "props": [{"emoji": "🏢", "x": 0.82, "y": 0.5, "size": 300, "layer": "back"}, {"emoji": "🐱", "x": 0.3, "y": 0.12, "size": 190, "anim": "fall"}],
-     "say": "It is not magic, and it is not nine lives. It is physics."},
-    {"type": "number", "emoji": "⏱️", "value": 0.3, "decimals": 1, "suffix": " s", "label": "to flip over", "from": 0,
-     "say": "A falling cat can turn itself around in about three tenths of a second."},
-    {"type": "flow", "title": "the righting reflex",
-     "items": [{"emoji": "👀", "text": "Eyes and ears sense which way is up"}, {"emoji": "🔄", "text": "Head twists to face down"}, {"emoji": "🐾", "text": "Body follows, legs reach out"}],
-     "say": "First, the inner ear senses which way is up. The head turns. Then the spine twists, one half at a time."},
-    {"type": "versus", "left": {"emoji": "🐱", "label": "cat spine", "value": "very flexible"}, "right": {"emoji": "🧍", "label": "human spine", "value": "stiff"}, "winner": "left",
-     "say": "A cat has an extra flexible backbone, and no collarbone to lock its shoulders. So it can twist like nothing else."},
-    {"type": "chart", "kind": "bar", "title": "survival after falls", "labels": ["1st", "2nd", "3rd", "5th", "7th"], "values": [90, 94, 96, 95, 90], "unit": "%", "emoji": "🏥",
-     "say": "Vets have even seen that cats survive many high falls, though a fall can still hurt a lot."},
-    {"type": "stage", "scenery": "hills", "actors": [{"color": "green", "emotion": "excited", "action": "cheer"}, {"color": "red", "emotion": "shocked", "action": "shock"}],
-     "props": [{"emoji": "🐈", "x": 0.5, "y": 0.62, "size": 240, "anim": "bounce"}],
-     "say": "So the cat does not defy gravity. It just steers its body better than any other animal."},
-    {"type": "title", "text": "Cats don't have luck. They have *physics*.", "emoji": "🐾", "sub": "that's the whole trick",
-     "say": "Cats do not have luck. They have physics. Follow for more."}
+    {
+      "type": "cinematic3d",
+      "object": "bottle",
+      "environment": "studio",
+      "table": true,
+      "fill": 0.08,
+      "camera": "push",
+      "headline": "THE UNBREAKABLE BOTTLE",
+      "say": "Imagine a bottle that can never crack. Could you keep forcing more water inside?",
+      "tr": "whip"
+    },
+    {
+      "type": "cinematic3d",
+      "object": "bottle",
+      "environment": "studio",
+      "table": true,
+      "fill": 0.48,
+      "action": "fill",
+      "camera": "orbit_left",
+      "headline": "THE LEVEL KEEPS RISING",
+      "say": "At first, the level simply climbs. The empty space above it shrinks with every addition.",
+      "tr": "zoom",
+      "elements": [
+        {
+          "object": "beaker",
+          "x": 1.55,
+          "y": 0.2,
+          "z": -0.05,
+          "size": 0.38,
+          "fill": 0.28,
+          "liquid_color": "#18A7F6"
+        }
+      ]
+    },
+    {
+      "type": "cinematic3d",
+      "object": "bottle",
+      "environment": "studio",
+      "table": true,
+      "fill": 0.88,
+      "pressure": true,
+      "particles": 22,
+      "camera": "orbit_right",
+      "metric": {
+        "value": "RISING",
+        "label": "INTERNAL PRESSURE"
+      },
+      "headline": "PRESSURE BUILDS",
+      "say": "Force the liquid into less space, and pressure rises as its particles resist being packed closer together.",
+      "tr": "whip"
+    },
+    {
+      "type": "cinematic3d",
+      "object": "molecule",
+      "environment": "micro",
+      "table": false,
+      "camera": "pull",
+      "particles": 16,
+      "headline": "ZOOM TO THE PARTICLES",
+      "say": "At the molecular scale, countless interactions determine how the material responds to compression.",
+      "tr": "cut"
+    },
+    {
+      "type": "cinematic3d",
+      "object": "bottle",
+      "environment": "lab",
+      "table": true,
+      "fill": 0.97,
+      "pressure": true,
+      "hot": true,
+      "heat": true,
+      "particles": 34,
+      "camera": "push",
+      "metric": {
+        "value": "EXTREME",
+        "label": "STRESS ON THE WALLS"
+      },
+      "headline": "REAL MATERIALS RESPOND",
+      "say": "Real materials deform and heat can build. The contents may also change state long before any imaginary limit.",
+      "tr": "zoom"
+    },
+    {
+      "type": "cinematic3d",
+      "object": "atom",
+      "environment": "space",
+      "table": false,
+      "camera": "orbit_left",
+      "particles": 8,
+      "headline": "NOT TINY HARD MARBLES",
+      "say": "Molecules are not tiny hard marbles. Their interactions and available quantum states matter too.",
+      "tr": "whip"
+    },
+    {
+      "type": "cinematic3d",
+      "object": "sun",
+      "environment": "space",
+      "table": false,
+      "camera": "pull",
+      "hot": true,
+      "glow": true,
+      "particles": 24,
+      "headline": "ENERGY CHANGES THE STORY",
+      "say": "Add enough energy and mass, and ordinary chemistry no longer describes the whole situation.",
+      "tr": "cut",
+      "elements": [
+        {
+          "object": "planet",
+          "x": 1.8,
+          "y": 0.2,
+          "z": -0.25,
+          "size": 0.25,
+          "color": "#428FE6"
+        }
+      ]
+    },
+    {
+      "type": "cinematic3d",
+      "object": "bottle",
+      "environment": "studio",
+      "table": true,
+      "fill": 1,
+      "pressure": true,
+      "camera": "pull",
+      "headline": "UNBREAKABLE IS NOT INFINITE",
+      "callout": "ONE FAILURE POINT REMOVED. PHYSICS REMAINS.",
+      "say": "An unbreakable bottle does not create infinite space. It removes one way to fail, not the limits of physics."
+    }
   ]
 }

@@ -1,12 +1,12 @@
 name: New Short
-description: Type a topic, get a finished MP4 (about 40-45 s, 1080x1920)
+description: Type a topic, get a cinematic vertical MP4 (about 40-48 s, 1080x1920)
 title: "[short] "
 body:
   - type: input
     id: topic
     attributes:
       label: Topic
-      description: One line, e.g. "Why do cats always land on their feet?"
+      description: One line, e.g. "What happens if you fill an unbreakable bottle?"
     validations:
       required: false
   - type: dropdown

@@ -1,0 +1,116 @@
+{
+  "title": "What Happens If You Fill an Unbreakable Bottle?",
+  "description": "A visual thought experiment about pressure, matter and extreme energy.",
+  "hashtags": [
+    "science",
+    "physics",
+    "whatif",
+    "animation"
+  ],
+  "theme": "bright",
+  "mood": "upbeat",
+  "target_seconds": 45,
+  "scenes": [
+    {
+      "type": "cinematic",
+      "object": "bottle",
+      "background": "#079fdf",
+      "camera": "push",
+      "fill": 0.08,
+      "table": true,
+      "headline": "AN UNBREAKABLE BOTTLE?",
+      "say": "Imagine filling a bottle that cannot break. What happens if you keep forcing more inside?",
+      "tr": "whip"
+    },
+    {
+      "type": "cinematic",
+      "object": "bottle",
+      "background": "#079fdf",
+      "camera": "push",
+      "fill": 0.35,
+      "particles": 16,
+      "headline": "MORE AND MORE",
+      "say": "At first, it looks harmless. The liquid rises, leaving less room for anything else.",
+      "tr": "zoom"
+    },
+    {
+      "type": "cinematic",
+      "object": "bottle",
+      "background": "#079fdf",
+      "camera": "push",
+      "fill": 0.72,
+      "particles": 38,
+      "arrows": true,
+      "metric": {
+        "value": "× 300",
+        "label": "PRESSURE RISES"
+      },
+      "headline": "PRESSURE BUILDS",
+      "say": "Keep forcing material in, and pressure pushes outward on every part of the container.",
+      "tr": "whip"
+    },
+    {
+      "type": "cinematic",
+      "object": "molecule",
+      "background": "#079fdf",
+      "camera": "pull",
+      "table": false,
+      "particles": 12,
+      "headline": "AT THE MOLECULAR SCALE",
+      "say": "Zoom in. The particles are packed closer together, with less room to move.",
+      "tr": "cut"
+    },
+    {
+      "type": "cinematic",
+      "object": "bottle",
+      "background": "#079fdf",
+      "camera": "push",
+      "fill": 0.92,
+      "particles": 60,
+      "arrows": true,
+      "hot": true,
+      "metric": {
+        "value": "EXTREME",
+        "label": "INTERNAL STRESS"
+      },
+      "headline": "NO ROOM LEFT",
+      "say": "The walls face enormous stress. Real containers deform, leak, or fail long before infinity.",
+      "tr": "whip"
+    },
+    {
+      "type": "cinematic",
+      "object": "sun",
+      "background": "#079fdf",
+      "camera": "push",
+      "table": false,
+      "particles": 70,
+      "headline": "ENERGY CHANGES EVERYTHING",
+      "say": "Add energy too, and the contents can heat up and behave very differently.",
+      "tr": "zoom"
+    },
+    {
+      "type": "cinematic",
+      "object": "bottle",
+      "background": "#079fdf",
+      "camera": "pull",
+      "fill": 1,
+      "particles": 80,
+      "hot": true,
+      "arrows": true,
+      "headline": "THE IMPOSSIBLE LIMIT",
+      "say": "An unbreakable bottle is only a thought experiment. Physics still limits what can fit inside.",
+      "tr": "cut"
+    },
+    {
+      "type": "cinematic",
+      "object": "blackhole",
+      "background": "#07162c",
+      "camera": "pull",
+      "table": false,
+      "particles": 35,
+      "headline": "THE REAL ANSWER",
+      "callout": "UNBREAKABLE DOESN'T MEAN INFINITE",
+      "say": "Indestructible does not mean infinite. You have removed one failure point, not the laws of nature."
+    }
+  ]
+}

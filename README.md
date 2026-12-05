@@ -1,27 +1,37 @@
 # Shorts Factory
 
-Type a topic, get a finished **1080x1920 MP4 (about 40-45 s)** with voiceover, captions, music and sound effects. Rendering runs on GitHub Actions. Full setup: **[GUIDE.md](GUIDE.md)**.
+A GitHub Actions-powered vertical Shorts renderer. Give it a topic or a JSON spec; it produces an MP4 with narration, word-timed captions, music, sound effects, metadata and a visual quality report.
 
-## Start a render
-- Issue form: Issues > New issue > New Short (requires `LLM_API_KEY` for topic-to-script generation).
-- Claude: ask the Shorts skill to write a JSON spec and commit it to `requests/`.
-- Manual: Actions > Render Short > Run workflow (topic, pasted spec, or demo).
+## Two visual engines
 
-## Rendering pipeline
-```
-topic -> spec.json -> scripts/spec_tools.py -> scripts/make_short.py
-voice (Kokoro) -> scene timeline -> Chromium Canvas renderer -> ffmpeg -> MP4 + QC
-```
-The factory retains the original explainer scene types and adds `minecraft`, a separate cinematic voxel scene renderer. See [docs/SPEC.md](docs/SPEC.md) for the complete format and multi-world movie guidance.
+- **Blender/Cycles 3D (recommended):** procedural 3D models, studio/lab/space/nature environments, physically lit materials, camera moves, particles, motion and FFmpeg transitions. Use `render_engine: "blender"` and `type: "cinematic3d"` for every scene.
+- **Canvas 2D (legacy):** emoji-led explainers, stick figures, charts, cards and kinetic titles. Existing specs remain supported; set `render_engine: "canvas"` or leave `auto` with legacy scene types.
 
-**Minecraft renderer limitation:** the new path is a procedural 2.5D/isometric Canvas renderer. It is not the Minecraft game engine or a full 3D renderer. It builds stylized block scenes from custom blocks, box structures, actors, props, per-scene environments, lighting and atmospheric effects.
+With `render_engine: "auto"`, the validator chooses Blender only when every scene is `cinematic3d`; it chooses Canvas otherwise. A video cannot mix the two scene engines in one spec.
 
-## Local test
-```bash
-pip install -r requirements.txt
-npm install
-python scripts/make_short.py examples/demo.json --out out/demo
-```
+## Quick start
 
-## Credits
-The existing stick-figure rig and drawing helpers in `engine/web/lib.js` and `engine/web/chars.js` are from [claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) (MIT). Poppins font: SIL OFL. Voice: [Kokoro](https://github.com/thewh1teagle/kokoro-onnx).
+1. Enable Actions and grant the repository workflow read/write access so it can publish Releases.
+2. Add the optional `LLM_API_KEY` secret if you want GitHub itself to generate a script from a topic.
+3. Run **Actions → Render Short → Run workflow** to render `examples/demo.json`, or create a `requests/*.json` file and push it.
+4. Download the MP4 from the generated GitHub Release or the workflow artifact.
+
+Claude can create and commit a ready-made JSON file through a write-enabled GitHub connector using the companion `shorts` skill. Without that connector, it can return the JSON for submission through the **New Short** issue form.
+
+See [`docs/SPEC.md`](docs/SPEC.md) for the complete JSON format and [`GUIDE.md`](GUIDE.md) for setup details.
+
+## Render pipeline
+
+`Blender/Cycles → FFmpeg scene transitions → Kokoro/Edge voice + sound design → word-level ASS captions → H.264 MP4 → QC + thumbnail + contact sheet`
+
+The Blender workflow renders at 900×1600 and 30 fps with 16 Cycles samples (adaptive sampling and denoising), then upscales the finished video to 1080×1920. This keeps GitHub-hosted CPU rendering practical while preserving vertical delivery resolution. It does not depend on a GPU or third-party 3D asset downloads.
+
+
+### Composed 3D shots
+
+A `cinematic3d` scene may include an optional `elements` array with up to four secondary models, each positioned relative to the main subject. This supports simple compositions (for example, a planet and moon or a bottle beside a measuring cylinder) while retaining a fully procedural, no-download render path.
+
+
+## Existing Minecraft-style stories
+
+The repository retains its procedural voxel-style `minecraft` Canvas scene type and `engine/web/minecraft.js` plugin. `render_engine: "auto"` routes these legacy scenes to Canvas; do not mix them with `cinematic3d` scenes in one Short. The upgraded renderer keeps the plugin loaded and exposes the shared scene registry on `window`.

@@ -1,0 +1,145 @@
+{
+  "title": "What Happens If You Fill an Unbreakable Bottle?",
+  "description": "A visual thought experiment about compression, pressure and the limits of matter.",
+  "hashtags": [
+    "science",
+    "physics",
+    "whatif",
+    "animation"
+  ],
+  "theme": "bright",
+  "mood": "dark",
+  "voice": "am_michael",
+  "render_engine": "blender",
+  "target_seconds": 45,
+  "captions": true,
+  "scenes": [
+    {
+      "type": "cinematic3d",
+      "object": "bottle",
+      "environment": "studio",
+      "table": true,
+      "fill": 0.08,
+      "camera": "push",
+      "headline": "THE UNBREAKABLE BOTTLE",
+      "say": "Imagine a bottle that can never crack. Could you keep forcing more water inside?",
+      "tr": "whip"
+    },
+    {
+      "type": "cinematic3d",
+      "object": "bottle",
+      "environment": "studio",
+      "table": true,
+      "fill": 0.48,
+      "action": "fill",
+      "camera": "orbit_left",
+      "headline": "THE LEVEL KEEPS RISING",
+      "say": "At first, the level simply climbs. The empty space above it shrinks with every addition.",
+      "tr": "zoom",
+      "elements": [
+        {
+          "object": "beaker",
+          "x": 1.55,
+          "y": 0.2,
+          "z": -0.05,
+          "size": 0.38,
+          "fill": 0.28,
+          "liquid_color": "#18A7F6"
+        }
+      ]
+    },
+    {
+      "type": "cinematic3d",
+      "object": "bottle",
+      "environment": "studio",
+      "table": true,
+      "fill": 0.88,
+      "pressure": true,
+      "particles": 22,
+      "camera": "orbit_right",
+      "metric": {
+        "value": "RISING",
+        "label": "INTERNAL PRESSURE"
+      },
+      "headline": "PRESSURE BUILDS",
+      "say": "Force the liquid into less space, and pressure rises as its particles resist being packed closer together.",
+      "tr": "whip"
+    },
+    {
+      "type": "cinematic3d",
+      "object": "molecule",
+      "environment": "micro",
+      "table": false,
+      "camera": "pull",
+      "particles": 16,
+      "headline": "ZOOM TO THE PARTICLES",
+      "say": "At the molecular scale, countless interactions determine how the material responds to compression.",
+      "tr": "cut"
+    },
+    {
+      "type": "cinematic3d",
+      "object": "bottle",
+      "environment": "lab",
+      "table": true,
+      "fill": 0.97,
+      "pressure": true,
+      "hot": true,
+      "heat": true,
+      "particles": 34,
+      "camera": "push",
+      "metric": {
+        "value": "EXTREME",
+        "label": "STRESS ON THE WALLS"
+      },
+      "headline": "REAL MATERIALS RESPOND",
+      "say": "Real materials deform and heat can build. The contents may also change state long before any imaginary limit.",
+      "tr": "zoom"
+    },
+    {
+      "type": "cinematic3d",
+      "object": "atom",
+      "environment": "space",
+      "table": false,
+      "camera": "orbit_left",
+      "particles": 8,
+      "headline": "NOT TINY HARD MARBLES",
+      "say": "Molecules are not tiny hard marbles. Their interactions and available quantum states matter too.",
+      "tr": "whip"
+    },
+    {
+      "type": "cinematic3d",
+      "object": "sun",
+      "environment": "space",
+      "table": false,
+      "camera": "pull",
+      "hot": true,
+      "glow": true,
+      "particles": 24,
+      "headline": "ENERGY CHANGES THE STORY",
+      "say": "Add enough energy and mass, and ordinary chemistry no longer describes the whole situation.",
+      "tr": "cut",
+      "elements": [
+        {
+          "object": "planet",
+          "x": 1.8,
+          "y": 0.2,
+          "z": -0.25,
+          "size": 0.25,
+          "color": "#428FE6"
+        }
+      ]
+    },
+    {
+      "type": "cinematic3d",
+      "object": "bottle",
+      "environment": "studio",
+      "table": true,
+      "fill": 1,
+      "pressure": true,
+      "camera": "pull",
+      "headline": "UNBREAKABLE IS NOT INFINITE",
+      "callout": "ONE FAILURE POINT REMOVED. PHYSICS REMAINS.",
+      "say": "An unbreakable bottle does not create infinite space. It removes one way to fail, not the limits of physics."
+    }
+  ]
+}

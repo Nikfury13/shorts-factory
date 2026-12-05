@@ -1,64 +1,111 @@
-# Shorts Factory: A to Z guide
+# Shorts Factory setup and operating guide
 
-**What you get:** you give a topic, GitHub's servers render a finished 40-45 s vertical MP4 (voice, captions, music, effects) and
-post it in your repo under **Releases** (and in the issue). Your Claude usage limit is not touched by the video work.
+## What it does
 
-There are two ways to start a Short. Pick whichever you like per Short:
+A topic or JSON specification is turned into a vertical Short with voiceover, timed captions, music, sound effects, an MP4, thumbnail, contact sheet, metadata and a QC report. GitHub Actions performs the render; Claude only creates the script/specification and submits it to the repository.
 
-* **Path A, with Claude (tiny usage):** you say `/shorts <topic>`. Claude only writes a ~1 KB script file and sends it to GitHub. No rendering, no iterations, so it costs a few percent of what a full render in chat costs.
-* **Path B, without Claude (zero usage):** you open a GitHub issue with just a topic. A free Gemini key writes the script. You never open Claude.
+The default production path is **Blender/Cycles 3D**. The original Canvas renderer remains available for emoji explainers, stick figures, charts and simple infographics.
 
----
+## One-time GitHub setup
 
-## Part 1. One-time setup on GitHub (about 5 minutes)
+1. Open the `Nikfury13/shorts-factory` repository and enable GitHub Actions if GitHub prompts you.
+2. Go to **Settings → Actions → General → Workflow permissions** and select **Read and write permissions**. Save.
+3. Optional, for topic-only requests made directly through GitHub: create a free LLM API key and save it as repository secret `LLM_API_KEY`. The default endpoint/model can be changed using repository variables `LLM_BASE_URL` and `LLM_MODEL`.
+4. Run **Actions → Render Short → Run workflow** with the inputs empty. It renders the 3D demo in `examples/demo.json`.
+5. Open the run, inspect the render log and QC summary, then download the MP4 from **Releases** or the workflow artifact.
 
-1. **Revoke the token you pasted in chat.** Go to <https://github.com/settings/tokens>, find the token, press **Delete**. (Anyone who saw it could control your account. Never paste tokens anywhere. Nothing below needs one.)
-2. Open the repo **Nikfury13/shorts-factory** (private; it is already created and filled). Click the **Actions** tab. If GitHub shows a green button "I understand my workflows, go ahead and enable them", press it.
-3. **Settings > Actions > General > Workflow permissions**: choose **Read and write permissions**, press **Save**.
-4. **Test it:** **Actions > Render Short > Run workflow**, leave both boxes empty, press the green **Run workflow** button. After about 8-12 minutes (the first run is slower: it downloads the voice model) open **Releases** on the repo's front page. The demo Short about cats is there as an MP4. Download it and check it plays.
+The workflow installs Blender, FFmpeg, fonts and Python/Node dependencies on the GitHub runner. It uses CPU rendering and does not require a GPU.
 
-## Part 2. Path B setup (the zero-Claude path)
+## Using Claude
 
-5. Get a free key: <https://aistudio.google.com/apikey> > **Create API key**. Copy it.
-6. In the repo: **Settings > Secrets and variables > Actions > New repository secret**. Name: `LLM_API_KEY`. Secret: paste the key. Save.
-7. Make a Short: GitHub app or website > your repo > **Issues > New issue > New Short** > write a topic (for example `Why is the sky blue?`) > pick a look > **Submit new issue**.
-   The bot comments "Rendering started", then about 8-10 minutes later posts the download link and the title, description and hashtags.
+1. Install the companion `shorts-skill.zip` in Claude as a skill.
+2. Connect Claude to GitHub and authorize write access to `Nikfury13/shorts-factory` (prefer repository-scoped access).
+3. Ask for `/shorts <topic>`.
+4. When the connector confirms the commit, GitHub Actions starts from the new `requests/*.json` file. The completed MP4 is published as a Release and uploaded as a workflow artifact.
 
-## Part 3. Connect Claude (Path A)
+If the connector is read-only or unavailable, Claude returns the JSON spec. Submit it through **Issues → New Short → Paste a ready-made spec** or commit it manually to `requests/`.
 
-8. In Claude: **Settings > Capabilities**, switch on **Code execution and file creation** (skills need it).
-9. **Customize (or Settings) > Skills > + > Upload a skill**, choose `shorts-skill.zip`, make sure its switch is on.
-10. **Settings > Connectors**: add the **GitHub** connector, sign in as Nikfury13, and allow it on the repo `shorts-factory`.
-    If your Claude plan only offers a read-only GitHub connector, that is fine: Claude will print the script and you paste it into the issue form (**New Short > "Paste a ready-made spec"**). That path needs no AI key either.
-11. Use it: in any chat type `/shorts why do cats always land on their feet`. Claude replies with 1-3 lines. Your MP4 appears in **Releases** about 8-10 minutes later. Install the GitHub mobile app and turn on notifications to get pinged.
+Never paste a personal access token into chat. Use GitHub's OAuth connector instead.
 
-## Everyday use (cheat sheet)
+## Choosing a render engine
 
-| I want | Do this |
+### Blender/Cycles 3D
+
+Use this for cinematic, object-led visuals like product demonstrations, scientific cutaways, macro/micro scenes, nature and environment shots, machinery, technology, and illustrative reconstructions.
+
+- Set `render_engine` to `blender`.
+- Every scene must use `type: "cinematic3d"`.
+- The current procedural model library includes bottles, beakers, test tubes, molecules, atoms, DNA, planets, sun, black holes, cells, hearts, brains, skulls, magnets, light bulbs, volcanoes, satellites, wind turbines, gears, rockets, cars, houses, trees, hourglasses, mountains, microscopes, phones, books, microchips, generic people, several animals, aircraft, ships and trains.
+- The environment library includes studio, space, lab, forest, ocean, city, industrial, desert and micro-scale looks. Scenes can also include up to four positioned secondary models through the `elements` field.
+- Use camera movement and model state to make each shot change visually. Do not use the same model and same camera move in every scene.
+
+The procedural assets are illustrative models, not photorealistic scans or exact reconstructions. A specific real person, branded product, rare animal or historically exact artefact may need a custom licensed 3D asset that is not included in this repository. Do not imply a generic model is an exact copy.
+
+### Canvas 2D
+
+Use this for simple graphic explainers, charts, lists, diagrams, emoji-led clips and stick-figure stories. Use `render_engine: "canvas"` and existing scene types (`hero`, `stage`, `number`, `versus`, `chart`, `list`, `flow`, `timeline`, `title`, `cinematic`).
+
+Do not mix Canvas and Blender scene types inside one Short. Select one engine per video.
+
+## Spec quality guidelines
+
+- Aim for 8–10 scenes and 100–125 narration words for a 40–48 second Short.
+- The first scene must create curiosity immediately; no introductions.
+- Give each middle scene one new idea and change subject, scale, camera, environment or visual state.
+- End with a concrete payoff that answers the opening question.
+- Use only facts you can support. Verify current facts and statistics; qualify uncertainty and avoid fabricated numbers.
+- Headlines are short visual labels, not a duplicate of the voiceover.
+- Use metric callouts only for values backed by reliable sources.
+
+Full schema: [`docs/SPEC.md`](docs/SPEC.md). Example 3D project: [`examples/3d-unbreakable-bottle.json`](examples/3d-unbreakable-bottle.json).
+
+## Render settings
+
+The defaults are chosen for GitHub-hosted CPU rendering:
+
+| Variable | Default | Purpose |
+|---|---:|---|
+| `BLENDER_THREADS` | `2` | Blender CPU threads |
+| `BLENDER_FPS` | `30` | Scene and delivery frame rate |
+| `BLENDER_RES_X` | `900` | Blender render width before upscale |
+| `BLENDER_RES_Y` | `1600` | Blender render height before upscale |
+| `BLENDER_SAMPLES` | `16` | Cycles samples per frame; increase for cleaner renders at higher cost |
+| `WORKERS` | `4` | Parallel Chromium workers for Canvas jobs |
+| `TTS_PROVIDER` | `auto` | Voice provider (`auto`, `kokoro`, `edge`, `espeak`, `fake`) |
+| `TTS_VOICE` | `am_michael` | Configured voice, unless overridden in the spec |
+
+You may set these in the workflow or repository Actions variables. Higher Blender resolution and sample counts increase render time considerably. The 900×1600 render is upscaled to the final 1080×1920 output.
+
+## Output and troubleshooting
+
+Each successful job creates:
+
+- `*.mp4` — final vertical video with audio and captions
+- `thumb.jpg` — thumbnail
+- `sheet.jpg` — 8-frame contact sheet for visual review
+- `meta.txt` — title, description and hashtags
+- `qc.json` — duration, resolution, frame rate, codec, voice provider and warnings
+
+| Problem | What to check |
 |---|---|
-| A Short, no Claude at all | GitHub > Issues > New Short > topic > Submit |
-| A Short with Claude's writing | Claude: `/shorts <topic>` |
-| To control the script exactly | New Short > paste your own JSON (format in `docs/SPEC.md`) |
-| Another look | Pick the **Look** (bright, night, sunset, paper, mint) in the form, or set `"theme"` in the JSON |
-| A different voice | Repo **Settings > Secrets and variables > Actions > Variables**: `TTS_VOICE` = `af_heart`, `bf_emma`, `bm_george` ... (default `am_michael`) |
-| To download | **Releases** > newest > the `.mp4` (also in the issue comment) |
+| `Blender is not installed` | Use the updated workflow file; it installs Blender from the Ubuntu package repository. |
+| Blender render fails | Open the Actions log and inspect the `[3D]` output. Check object names and the scene specification. |
+| `requires every scene to use type='cinematic3d'` | A Blender spec contains a legacy scene. Make all scenes 3D or change the entire video to `render_engine: "canvas"`. |
+| No voice or fallback voice | Check `TTS_PROVIDER`, `TTS_VOICE`, model download logs, and available network access. |
+| Caption font differs | The workflow downloads Poppins; DejaVu Sans is the system fallback. |
+| Render exceeds the job timeout | Reduce `BLENDER_RES_X`, `BLENDER_RES_Y` or `BLENDER_SAMPLES`; avoid excessive particles and complex scenes. |
+| Actions cannot publish a Release | Check repository workflow permissions and `contents: write`. |
 
-## Limits and costs
-* Private repo: 2,000 free Actions minutes per month. A Short takes roughly 8-12 minutes, so about 150-200 Shorts per month.
-* Gemini free tier has daily request limits; one Short uses one request.
-* Only issues opened by **you** with a title starting `[short]` are rendered, so strangers can never spend your minutes.
+## Costs and reliability
 
-## If something goes wrong
-| Symptom | Fix |
-|---|---|
-| Issue comment says "No LLM_API_KEY" | Do step 5-6, or paste a spec instead of a topic |
-| Run is red in Actions | Open the run, click the red step, read the last 20 lines. Most failures are a bad spec; the issue comment says which field |
-| "Resource not accessible by integration" | Do step 3 (Read and write permissions) |
-| Voice sounds robotic | The free Kokoro voice failed and the backup voice was used. Re-run; if it keeps happening, set variable `TTS_PROVIDER` = `edge` |
-| Too long or too short | Aim for 105-125 words of narration in total; the renderer already adjusts the voice speed to land near 43 s |
+This project uses the repository's GitHub Actions allowance. Blender CPU rendering is heavier than the old Canvas-only renderer, so a 3D Short can use more Actions minutes. The exact runtime depends on scene complexity, runner load and render settings; no fixed render-time guarantee is made. Review the usage shown in the Actions run and your GitHub billing page.
 
-## Connecting Claude to your GitHub so it can work in the repo
-In Claude, **Settings > Connectors > GitHub > Connect**. That is a sign-in with GitHub (OAuth), never a token you paste. Pick **Only select repositories** and choose `shorts-factory`. Claude can then read, edit and commit files in it. To remove access later: <https://github.com/settings/applications>.
 
-## What is inside
-`engine/` frame renderer (HTML canvas + Chromium) | `scripts/` voice, audio, spec checking, render driver | `docs/SPEC.md` script format | `examples/demo.json` demo | `.github/` the workflow and the issue form.
+### Composed 3D shots
+
+A `cinematic3d` scene may include an optional `elements` array with up to four secondary models, each positioned relative to the main subject. This supports simple compositions (for example, a planet and moon or a bottle beside a measuring cylinder) while retaining a fully procedural, no-download render path.
+
+
+## Existing Minecraft-style stories
+
+The existing voxel-style `minecraft` scene type remains available through `engine/web/minecraft.js`. It is a procedural Canvas/isometric renderer. The upgraded page keeps that plugin loaded, and the shared scene registry is exposed for registration. These legacy scenes stay on the Canvas engine; use `cinematic3d` for Blender/Cycles scenes, and never mix both renderer types in one Short.

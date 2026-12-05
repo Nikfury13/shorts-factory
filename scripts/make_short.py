@@ -34,7 +34,8 @@ def main():
 
     out = Path(a.out).resolve(); work = out / "work"
     if work.exists(): shutil.rmtree(work)
-    (work / "web").mkdir(parents=True); out.mkdir(parents=True, exist_ok=True)
+    work.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     spec = spec_tools.normalize(json.loads(Path(a.spec).read_text()))
     print(f"spec ok: {len(spec['scenes'])} scenes, {spec['words']} words, theme {spec['theme']}")
 
@@ -69,39 +70,63 @@ def main():
             words.append({"w": w, "s": round(s0 + LEAD + ws, 3), "e": round(s0 + LEAD + we, 3), "scene": i})
     duration = round(total, 3)
 
-    # 3. page data
-    emo = emoji_assets.fetch(spec_tools.collect_emoji(spec), str(work / "web" / "emoji")) if os.environ.get("NO_EMOJI_FETCH") != "1" else []
-    data = {"theme": spec["theme"], "scenes": scenes, "words": words, "duration": duration, "captions": spec["captions"], "emojiFiles": emo}
-    for f in (ROOT / "engine" / "web").iterdir():
-        if f.is_dir():
-            if f.name == "fonts": shutil.copytree(f, work / "web" / "fonts")
-        else: shutil.copy(f, work / "web" / f.name)
-    (work / "web" / "data.js").write_text("const SPEC = " + json.dumps(data, ensure_ascii=False) + ";")
-    render_js = ROOT / "engine" / "render.js"
+    # 3. render visuals. Full 3D specs use Blender/Cycles; legacy specs keep
+    # the fast Canvas renderer. Both paths share the same word timing/audio.
+    use_blender = spec.get("render_engine") == "blender"
+    if use_blender:
+        if a.stills:
+            raise SystemExit("--stills is currently supported by the Canvas renderer only; run a full Blender render for 3D previews.")
+        import blender_renderer
+        blender_spec_path = work / "normalized.spec.json"
+        blender_spec_path.write_text(json.dumps({k: v for k, v in spec.items() if k != "words"}, ensure_ascii=False, indent=2), encoding="utf-8")
+        silent = blender_renderer.render_blender(blender_spec_path, scenes, spans, work, duration)
+        ass_path = work / "captions.ass"
+        if spec["captions"]:
+            blender_renderer.write_ass(words, scenes, ass_path)
+    else:
+        (work / "web").mkdir(parents=True, exist_ok=True)
+        emo = emoji_assets.fetch(spec_tools.collect_emoji(spec), str(work / "web" / "emoji")) if os.environ.get("NO_EMOJI_FETCH") != "1" else []
+        data = {"theme": spec["theme"], "scenes": scenes, "words": words, "duration": duration, "captions": spec["captions"], "emojiFiles": emo}
+        for f in (ROOT / "engine" / "web").iterdir():
+            if f.is_dir():
+                if f.name == "fonts": shutil.copytree(f, work / "web" / "fonts")
+            else: shutil.copy(f, work / "web" / f.name)
+        (work / "web" / "data.js").write_text("const SPEC = " + json.dumps(data, ensure_ascii=False) + ";")
+        render_js = ROOT / "engine" / "render.js"
+        if a.stills:
+            run(["node", render_js, work, "stills", a.stills]); print("stills in", work / "stills"); return
 
-    if a.stills:
-        run(["node", render_js, work, "stills", a.stills]); print("stills in", work / "stills"); return
+        # Render frames in parallel using Chromium, then concatenate.
+        total_frames = int(round(duration * FPS)); W = max(1, a.workers); per = math.ceil(total_frames / W)
+        procs = []; parts = []
+        for w in range(W):
+            f0, f1 = w * per, min(total_frames, (w + 1) * per)
+            if f0 >= f1: continue
+            part = work / f"part_{w:02d}.mp4"; parts.append(part)
+            procs.append(subprocess.Popen(["node", str(render_js), str(work), "frames", str(f0), str(f1), str(part)]))
+        codes = [p.wait() for p in procs]
+        if any(codes): sys.exit(f"frame rendering failed (exit codes {codes})")
+        (work / "list.txt").write_text("".join(f"file '{p}'\n" for p in parts))
+        silent = work / "silent.mp4"
+        run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", work / "list.txt", "-c", "copy", silent])
 
-    # 4. frames in parallel
-    total_frames = int(round(duration * FPS)); W = max(1, a.workers); per = math.ceil(total_frames / W)
-    procs = []; parts = []
-    for w in range(W):
-        f0, f1 = w * per, min(total_frames, (w + 1) * per)
-        if f0 >= f1: continue
-        part = work / f"part_{w:02d}.mp4"; parts.append(part)
-        procs.append(subprocess.Popen(["node", str(render_js), str(work), "frames", str(f0), str(f1), str(part)]))
-    codes = [p.wait() for p in procs]
-    if any(codes): sys.exit(f"frame rendering failed (exit codes {codes})")
-    (work / "list.txt").write_text("".join(f"file '{p}'\n" for p in parts))
-    silent = work / "silent.mp4"
-    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", work / "list.txt", "-c", "copy", silent])
-
-    # 5. audio + mux
+    # 4. audio + mux
     mix = work / "mix.wav"; audio.build(scenes, lines, duration, spec["mood"], str(mix))
     final = out / (Path(a.spec).stem + ".mp4")
-    run(["ffmpeg", "-v", "error", "-y", "-i", silent, "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "9M", "-bufsize", "18M", "-pix_fmt", "yuv420p",
-         "-af", "alimiter=limit=0.89:attack=2:release=60,loudnorm=I=-14:TP=-1.5:LRA=9", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
-         "-shortest", "-movflags", "+faststart", final])
+    if use_blender:
+        cmd = ["ffmpeg", "-v", "error", "-y", "-i", silent, "-i", mix, "-map", "0:v", "-map", "1:a"]
+        if spec["captions"]:
+            ass = str(ass_path.resolve()).replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
+            fontdir = str((ROOT / "engine" / "web" / "fonts").resolve()).replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
+            cmd += ["-vf", f"subtitles=filename='{ass}':fontsdir='{fontdir}'"]
+        cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p",
+                "-af", "alimiter=limit=0.89:attack=2:release=60,loudnorm=I=-14:TP=-1.5:LRA=9", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+                "-shortest", "-movflags", "+faststart", final]
+        run(cmd)
+    else:
+        run(["ffmpeg", "-v", "error", "-y", "-i", silent, "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "9M", "-bufsize", "18M", "-pix_fmt", "yuv420p",
+             "-af", "alimiter=limit=0.89:attack=2:release=60,loudnorm=I=-14:TP=-1.5:LRA=9", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+             "-shortest", "-movflags", "+faststart", final])
 
     # 6. QC + extras
     info = probe(final); v = next(s for s in info["streams"] if s["codec_type"] == "video"); au = next((s for s in info["streams"] if s["codec_type"] == "audio"), None)

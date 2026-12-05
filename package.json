@@ -1,6 +1,6 @@
 {
   "name": "shorts-factory",
   "private": true,
-  "description": "Frame renderer for the Shorts Factory (Playwright + Chromium).",
+  "description": "Dual visual renderer for Shorts Factory (Blender/Cycles 3D + Playwright/Canvas 2D).",
   "dependencies": { "playwright": "1.49.1" }
 }
