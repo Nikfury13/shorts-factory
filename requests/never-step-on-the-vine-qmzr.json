@@ -1,0 +1,112 @@
+{
+  "title": "The Whispering Deeps Part 1: Never Step on the Vine",
+  "description": "Why ancient builders never cut these vines in Minecraft's Deep Dark. Kael finds out the hard way. Part 1.",
+  "hashtags": ["minecraft", "warden", "deepdark", "minecraftstory", "shorts"],
+  "theme": "night",
+  "mood": "dark",
+  "voice": "am_michael",
+  "target_seconds": 40,
+  "scenes": [
+    {
+      "type": "hero",
+      "emoji": "🌿",
+      "label": "Never step on the vine",
+      "orbit": ["💠", "⚠️"],
+      "enter": "zoom",
+      "tr": "zoom",
+      "say": "Step on one vine in this ruin, and it won't wake one Warden. It wakes them all."
+    },
+    {
+      "type": "stage",
+      "scenery": "none",
+      "label": "The ancient warning",
+      "actors": [
+        { "color": "navy", "emotion": "confused", "action": "think", "x": 0.3, "bubble": "🪧", "hat": "none" }
+      ],
+      "props": [
+        { "emoji": "🪧", "x": 0.72, "y": 0.55, "size": 260, "anim": "pop", "layer": "back" },
+        { "emoji": "🔥", "x": 0.9, "y": 0.3, "size": 140, "anim": "pulse", "layer": "back" }
+      ],
+      "tr": "cut",
+      "say": "The ancient builders mapped the Deep Dark, then left one warning before sealing the gate."
+    },
+    {
+      "type": "flow",
+      "title": "Not plants",
+      "items": [
+        { "emoji": "🌿", "text": "Glowing vines" },
+        { "emoji": "🧠", "text": "Living nerves" },
+        { "emoji": "🔊", "text": "Wired to the floor" }
+      ],
+      "tr": "whip",
+      "say": "Down here, the vines aren't plants. They're nerves, wired straight into the floor."
+    },
+    {
+      "type": "stage",
+      "scenery": "none",
+      "label": "Silent steps",
+      "actors": [
+        { "color": "navy", "emotion": "scared", "action": "walk", "x": 0.35, "bubble": "🤫", "hat": "none" }
+      ],
+      "props": [
+        { "emoji": "🌿", "x": 0.15, "y": 0.2, "size": 200, "anim": "float", "layer": "back" },
+        { "emoji": "🌿", "x": 0.85, "y": 0.2, "size": 200, "anim": "float", "layer": "back" },
+        { "emoji": "⬜", "x": 0.6, "y": 0.8, "size": 120, "anim": "slide" }
+      ],
+      "tr": "cut",
+      "say": "So Kael crept forward, laying wool to muffle every step, holding his breath."
+    },
+    {
+      "type": "number",
+      "value": 125,
+      "from": 90,
+      "decimals": 0,
+      "prefix": "",
+      "suffix": " BPM",
+      "label": "Kael's heartbeat",
+      "emoji": "💓",
+      "tr": "zoom",
+      "say": "But the Warden has no eyes. It doesn't need them. Every heartbeat echoes like a drum."
+    },
+    {
+      "type": "hero",
+      "emoji": "👹",
+      "label": "It rises",
+      "sub": "Thirty blocks ahead",
+      "orbit": ["💙", "🔊"],
+      "enter": "pop",
+      "tr": "whip",
+      "say": "Thirty blocks ahead, it rose from the sculk, its chest glowing in time with his pulse."
+    },
+    {
+      "type": "stage",
+      "scenery": "none",
+      "label": "Step back",
+      "actors": [
+        { "color": "navy", "emotion": "shocked", "action": "shock", "x": 0.4, "bubble": "!", "hat": "none" }
+      ],
+      "props": [
+        { "emoji": "🌿", "x": 0.75, "y": 0.4, "size": 240, "anim": "shake" },
+        { "emoji": "🎒", "x": 0.55, "y": 0.5, "size": 140, "anim": "bounce" }
+      ],
+      "tr": "cut",
+      "say": "Kael stepped back. His satchel caught a vine."
+    },
+    {
+      "type": "hero",
+      "emoji": "💥",
+      "label": "SNAP",
+      "orbit": ["⚡", "💙"],
+      "enter": "pop",
+      "tr": "zoom",
+      "say": "It snapped. Light raced across the floor."
+    },
+    {
+      "type": "title",
+      "text": "I watched the one in front of me. I never *checked behind*.",
+      "emoji": "👀",
+      "sub": "Part 2 if I survive",
+      "say": "I watched the one in front of me. I never checked behind. Part two, if I survive."
+    }
+  ]
+}
