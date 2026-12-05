@@ -380,11 +380,8 @@ def make_camera(scene, mode, duration):
         data.lens = 42
     elif mode == 'top_down':
         data.lens = 54
-    for obj in (cam, target):
-        if obj.animation_data and obj.animation_data.action:
-            for fc in obj.animation_data.action.fcurves:
-                for kp in fc.keyframe_points:
-                    kp.interpolation = 'BEZIER'
+    # Keyframes use Blender's default BEZIER interpolation. Avoid direct
+    # Action.fcurves access: Blender 5.2 uses layered/slotted Actions.
     return cam, target
 
 
@@ -1134,9 +1131,7 @@ def add_particles(sc, duration, bg):
         p.keyframe_insert(data_path='location', frame=1)
         p.location.x = x + rng.uniform(-.45, .45); p.location.z = z + .45
         p.keyframe_insert(data_path='location', frame=frames)
-        if p.animation_data and p.animation_data.action:
-            for fc in p.animation_data.action.fcurves:
-                for kp in fc.keyframe_points: kp.interpolation = 'SINE'
+        # Default BEZIER keyframes provide smooth drift and work with Blender 5.2+.
 
 
 def add_pressure_arrows(sc):
@@ -1332,12 +1327,8 @@ def render_one(sc, idx, duration, clip_duration, out_path):
     scene.render.use_file_extension = True
     scene.render.filepath = frame_prefix + "####"
     scene.frame_set(1)
-    # Set motion interpolation to smooth ease-in/out.
-    for obj2 in scene.objects:
-        if obj2.animation_data and obj2.animation_data.action:
-            for fc in obj2.animation_data.action.fcurves:
-                for kp in fc.keyframe_points:
-                    kp.interpolation = 'BEZIER'
+    # All keyframes were inserted with Blender's default BEZIER interpolation.
+    # Do not iterate action.fcurves here: Blender 5.2 Actions are layered/slotted.
     print("[3D] Rendering scene %d/%d (%s / %s) for %.2fs -> %s" % (idx + 1, len(TIMELINE), obj_type, sc.get('environment', 'studio'), clip_duration, out_path), flush=True)
     bpy.ops.render.render(animation=True)
 
