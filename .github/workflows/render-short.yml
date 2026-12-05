@@ -58,7 +58,7 @@ jobs:
       - name: System packages
         run: |
           sudo apt-get update -y
-          sudo apt-get install -y ffmpeg fonts-noto-color-emoji fonts-dejavu-core espeak-ng curl xz-utils
+          sudo apt-get install -y ffmpeg fonts-noto-color-emoji fonts-dejavu-core espeak-ng curl xz-utils libegl1 libgl1 libgles2
 
       - name: Cache official Blender LTS
         uses: actions/cache@v4
