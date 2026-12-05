@@ -294,21 +294,30 @@ def setup_render(scene, bg, frame_count):
 
 
 def setup_compositor(scene, glow=False):
-    scene.use_nodes = True
-    nt = scene.node_tree
-    nt.nodes.clear()
-    rl = nt.nodes.new('CompositorNodeRLayers')
-    comp = nt.nodes.new('CompositorNodeComposite')
+    # Blender 5.x stores compositor trees as node-group datablocks;
+    # Scene.node_tree and the legacy Composite output node were removed.
+    old_tree = getattr(scene, "compositing_node_group", None)
+    if old_tree is not None:
+        scene.compositing_node_group = None
+        try:
+            bpy.data.node_groups.remove(old_tree)
+        except Exception:
+            pass
+    nt = bpy.data.node_groups.new("Shorts Compositor", "CompositorNodeTree")
+    scene.compositing_node_group = nt
+    rl = nt.nodes.new("CompositorNodeRLayers")
+    output = nt.nodes.new("NodeGroupOutput")
+    nt.interface.new_socket(name="Image", in_out="OUTPUT", socket_type="NodeSocketColor")
     if glow:
-        glare = nt.nodes.new('CompositorNodeGlare')
-        glare.glare_type = 'FOG_GLOW'
-        glare.quality = 'MEDIUM'
+        glare = nt.nodes.new("CompositorNodeGlare")
+        glare.glare_type = "FOG_GLOW"
+        glare.quality = "MEDIUM"
         glare.threshold = 1.2
         glare.size = 7
-        nt.links.new(rl.outputs['Image'], glare.inputs['Image'])
-        nt.links.new(glare.outputs['Image'], comp.inputs['Image'])
+        nt.links.new(rl.outputs["Image"], glare.inputs["Image"])
+        nt.links.new(output.inputs["Image"], glare.outputs["Image"])
     else:
-        nt.links.new(rl.outputs['Image'], comp.inputs['Image'])
+        nt.links.new(output.inputs["Image"], rl.outputs["Image"])
 
 
 def make_camera(scene, mode, duration):
