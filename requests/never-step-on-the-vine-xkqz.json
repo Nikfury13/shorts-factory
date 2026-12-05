@@ -1,0 +1,118 @@
+{
+  "title": "The Whispering Deeps Part 1: Never Step on the Vine",
+  "description": "Why did the ancient builders never cut these vines in Minecraft's Deep Dark? Kael finds out the hard way. Part 1 of The Whispering Deeps.",
+  "hashtags": ["minecraft", "warden", "deepdark", "minecraftlore", "shorts"],
+  "theme": "night",
+  "mood": "dark",
+  "voice": "am_michael",
+  "target_seconds": 40,
+  "scenes": [
+    {
+      "type": "hero",
+      "emoji": "🌿",
+      "label": "Never step on the vine",
+      "sub": "Deep Dark ruin",
+      "orbit": ["💥", "👂"],
+      "enter": "zoom",
+      "tr": "zoom",
+      "say": "Step on one vine in this ruin, and you don't wake one Warden. You wake them all."
+    },
+    {
+      "type": "stage",
+      "scenery": "none",
+      "label": "One warning",
+      "actors": [
+        {"color": "navy", "emotion": "confused", "action": "think", "x": 0.35, "bubble": "?", "hat": "none"}
+      ],
+      "props": [
+        {"emoji": "🏯", "x": 0.75, "y": 0.45, "size": 280, "anim": "rise", "layer": "back"},
+        {"emoji": "📜", "x": 0.7, "y": 0.75, "size": 140, "anim": "pop"}
+      ],
+      "tr": "cut",
+      "say": "The ancient builders mapped the Deep Dark, then left one warning."
+    },
+    {
+      "type": "flow",
+      "title": "How it works",
+      "items": [
+        {"emoji": "🌿", "text": "Vines hang everywhere"},
+        {"emoji": "🧠", "text": "They act like nerves"},
+        {"emoji": "🦶", "text": "Wired into the floor"}
+      ],
+      "tr": "whip",
+      "say": "Down here, the vines aren't plants. They're nerves wired into the floor."
+    },
+    {
+      "type": "stage",
+      "scenery": "none",
+      "label": "Silent steps",
+      "actors": [
+        {"color": "navy", "emotion": "scared", "action": "walk", "x": 0.4, "bubble": "🤫", "hat": "none"}
+      ],
+      "props": [
+        {"emoji": "🌿", "x": 0.2, "y": 0.3, "size": 160, "anim": "float", "layer": "back"},
+        {"emoji": "🌿", "x": 0.8, "y": 0.3, "size": 160, "anim": "float", "layer": "back"},
+        {"emoji": "🧶", "x": 0.7, "y": 0.8, "size": 120, "anim": "slide"}
+      ],
+      "tr": "cut",
+      "say": "Kael crept on wool, holding his breath."
+    },
+    {
+      "type": "hero",
+      "emoji": "👂",
+      "label": "Hunts by heartbeat",
+      "sub": "No eyes needed",
+      "orbit": ["💓", "🔊"],
+      "enter": "pop",
+      "tr": "zoom",
+      "say": "The Warden has no eyes. It hunts by heartbeat."
+    },
+    {
+      "type": "number",
+      "value": 125,
+      "from": 70,
+      "decimals": 0,
+      "prefix": "",
+      "suffix": " BPM",
+      "label": "Kael's heartbeat",
+      "emoji": "💓",
+      "tr": "whip",
+      "say": "His heart hit one hundred twenty five beats a minute. The Warden's chest glowed with every one."
+    },
+    {
+      "type": "stage",
+      "scenery": "none",
+      "label": "SNAP",
+      "actors": [
+        {"color": "navy", "emotion": "shocked", "action": "shock", "x": 0.4, "bubble": "!", "hat": "none"}
+      ],
+      "props": [
+        {"emoji": "🌿", "x": 0.7, "y": 0.4, "size": 220, "anim": "shake"},
+        {"emoji": "💥", "x": 0.7, "y": 0.4, "size": 200, "anim": "pop"}
+      ],
+      "tr": "whip",
+      "say": "Then Kael stepped back. His satchel snagged a vine behind him. It snapped."
+    },
+    {
+      "type": "stage",
+      "scenery": "none",
+      "label": "Behind you",
+      "actors": [
+        {"color": "navy", "emotion": "scared", "action": "shock", "x": 0.3, "bubble": "😨", "hat": "none"}
+      ],
+      "props": [
+        {"emoji": "👹", "x": 0.72, "y": 0.45, "size": 340, "anim": "grow"},
+        {"emoji": "💠", "x": 0.72, "y": 0.5, "size": 120, "anim": "pulse"}
+      ],
+      "tr": "zoom",
+      "say": "A cyan pulse raced across the floor, and lit up a second pair of horns, right behind his shoulder."
+    },
+    {
+      "type": "title",
+      "text": "I watched the one in front. I never *checked behind*.",
+      "emoji": "💀",
+      "sub": "Part 2, if I survive the next second",
+      "say": "I watched the one in front of me. I never checked behind. Part two, if I survive the next second."
+    }
+  ]
+}
