@@ -1,0 +1,133 @@
+{
+  "title": "Why Doesn't Stomach Acid Digest Your Stomach?",
+  "description": "Stomach acid can corrode metal, yet your stomach survives it. A quick visual look at the mucus, bicarbonate and constant repair that protect the lining.",
+  "hashtags": ["science", "biology", "health", "stomach", "didyouknow"],
+  "theme": "night",
+  "mood": "dark",
+  "voice": "am_michael",
+  "render_engine": "blender",
+  "target_seconds": 44,
+  "captions": true,
+  "scenes": [
+    {
+      "type": "cinematic3d",
+      "object": "beaker",
+      "environment": "lab",
+      "camera": "macro",
+      "action": "idle",
+      "fill": 0.6,
+      "liquid_color": "#C8E04A",
+      "particles": 25,
+      "headline": "ACID VS. METAL",
+      "elements": [
+        { "object": "gear", "x": 0, "y": 0.9, "z": 0, "size": 0.45, "rotation": 20, "color": "#B8BEC6" }
+      ],
+      "say": "Stomach acid can eat away at metal. So why doesn't it eat you?",
+      "tr": "whip"
+    },
+    {
+      "type": "cinematic3d",
+      "object": "person",
+      "environment": "studio",
+      "camera": "pull",
+      "action": "open",
+      "glow": true,
+      "headline": "YOUR OWN ACID",
+      "say": "Inside you, that same kind of acid sits right against living tissue.",
+      "tr": "zoom"
+    },
+    {
+      "type": "cinematic3d",
+      "object": "cell",
+      "environment": "micro",
+      "camera": "macro",
+      "action": "idle",
+      "color": "#E58AA0",
+      "headline": "MUCUS SHIELD",
+      "say": "Your stomach lining is coated in a thick layer of slimy mucus.",
+      "tr": "cut"
+    },
+    {
+      "type": "cinematic3d",
+      "object": "sphere",
+      "environment": "micro",
+      "camera": "orbit_right",
+      "action": "fall",
+      "color": "#F2A33A",
+      "particles": 30,
+      "elements": [
+        { "object": "cell", "x": 0, "y": -0.9, "z": 0, "size": 1.2, "rotation": 0, "color": "#E58AA0" }
+      ],
+      "say": "That gel acts as a shield, keeping acid droplets from reaching the cells.",
+      "tr": "whip"
+    },
+    {
+      "type": "cinematic3d",
+      "object": "molecule",
+      "environment": "micro",
+      "camera": "locked",
+      "action": "pulse",
+      "color": "#27C6E6",
+      "glow": true,
+      "headline": "BICARBONATE",
+      "elements": [
+        { "object": "sphere", "x": 0.9, "y": 0.3, "z": 0, "size": 0.35, "rotation": 0, "color": "#F2A33A" }
+      ],
+      "say": "Cells beneath it release bicarbonate, which neutralizes acid close to the surface.",
+      "tr": "zoom"
+    },
+    {
+      "type": "cinematic3d",
+      "object": "cell",
+      "environment": "micro",
+      "camera": "top_down",
+      "action": "idle",
+      "color": "#E58AA0",
+      "sub": "HARSH → GENTLE",
+      "say": "The result is a gradient: harsh acid in the middle, much gentler at the lining.",
+      "tr": "cut"
+    },
+    {
+      "type": "cinematic3d",
+      "object": "cell",
+      "environment": "micro",
+      "camera": "tilt_down",
+      "action": "shake",
+      "color": "#B3262E",
+      "hot": true,
+      "heat": true,
+      "particles": 20,
+      "headline": "ULCER DAMAGE",
+      "say": "If that barrier weakens, acid and enzymes can damage the wall, forming an ulcer.",
+      "tr": "whip"
+    },
+    {
+      "type": "cinematic3d",
+      "object": "cell",
+      "environment": "micro",
+      "camera": "pan_left",
+      "action": "rise",
+      "color": "#F4A6B8",
+      "glow": true,
+      "headline": "REBUILDS FAST",
+      "say": "And your stomach keeps repairing itself, replacing its lining every few days.",
+      "tr": "zoom"
+    },
+    {
+      "type": "cinematic3d",
+      "object": "beaker",
+      "environment": "lab",
+      "camera": "wide",
+      "action": "idle",
+      "fill": 0.6,
+      "liquid_color": "#C8E04A",
+      "particles": 20,
+      "callout": "AROUND THE CLOCK",
+      "elements": [
+        { "object": "gear", "x": 0, "y": 0.9, "z": 0, "size": 0.45, "rotation": 20, "color": "#B8BEC6" }
+      ],
+      "say": "A bolt has no defenses. Your stomach has three: mucus, bicarbonate, and constant repair.",
+      "tr": "whip"
+    }
+  ]
+}
