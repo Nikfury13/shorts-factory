@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from captions import chunks  # noqa: E402
 
-KINDS = {'hero', 'micro', 'cutaway', 'fuse', 'zoomout'}
+KINDS = {'hero', 'micro', 'cutaway', 'fuse', 'zoomout', 'tunnel', 'earthcut'}
 WPS = 2.5  # words per second at a natural narration pace
 
 
