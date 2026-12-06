@@ -1,83 +1,23 @@
 {
   "title": "What if you dropped a ball through a hole in Earth?",
   "bg": "#14a3ea",
-  "hero": { "kind": "ball", "color": "#9aa3ad", "metal": 0.8 },
+  "hero": {"kind": "ball", "color": "#9aa3ad", "metal": 0.8},
   "tail": 0.8,
   "shots": [
-    { "say": "What if you dropped a ball through a hole in Earth?", "kind": "hero",
-      "from": { "glow": 0 }, "to": { "glow": 0 },
-      "stat": { "text": "12,742 km", "label": "EARTH'S DIAMETER" } },
-
-    { "say": "At first, it falls faster and faster.", "kind": "hero", "bg": "#1a82d6",
-      "from": { "glow": 0, "shake": 0 }, "to": { "glow": 0.05, "shake": 0.5 },
-      "bench": false, "ground": false,
-      "cam": { "from": { "pos": [0, 0.5, 3.8], "look": [0, 0, 0], "fov": 30 },
-               "to":   { "pos": [0, 0.2, 2.8], "look": [0, 0, 0], "fov": 30 } } },
-
-    { "say": "Soon, it plunges through Earth's rocky crust.", "kind": "cutaway", "bg": "#1566b8",
-      "rings": [
-        { "r": 1, "color": "#6b7c93" },
-        { "r": 0.95, "color": "#c2410c" },
-        { "r": 0.546, "color": "#f59e0b" },
-        { "r": 0.19, "color": "#fde68a" }
-      ] },
-
-    { "say": "Deeper, the mantle is hot enough to flow.", "kind": "hero", "bg": "#0d3f8f",
-      "from": { "glow": 0.1, "shake": 0.5 }, "to": { "glow": 0.5, "shake": 0.7 },
-      "bench": false, "ground": false,
-      "stat": { "from": 1000, "value": 3000, "suffix": " °C", "label": "MANTLE HEAT", "count": 2 } },
-
-    { "say": "Then comes the outer core, an ocean of liquid metal.", "kind": "cutaway", "bg": "#0a2262",
-      "rings": [
-        { "r": 1, "color": "#c2410c" },
-        { "r": 0.62, "color": "#f97316" },
-        { "r": 0.546, "color": "#f59e0b" },
-        { "r": 0.19, "color": "#fde68a" }
-      ] },
-
-    { "say": "It's about five thousand degrees Celsius there.", "kind": "hero", "bg": "#2a0f3a",
-      "from": { "glow": 0.5, "swell": 0, "shake": 0.7 }, "to": { "glow": 1, "swell": 0.25, "shake": 1.1 },
-      "bench": false, "ground": false, "pulse": 1,
-      "stat": { "from": 3000, "value": 5000, "prefix": "about ", "suffix": " °C", "label": "OUTER CORE", "count": 2 } },
-
-    { "say": "Near the center, gravity starts to fade.", "kind": "hero", "bg": "#040b26",
-      "from": { "glow": 1, "swell": 0.25, "shake": 1.1 }, "to": { "glow": 0.9, "swell": 0.1, "shake": 0.2 },
-      "bench": false, "ground": false, "orbit": { "from": 0, "to": 90 } },
-
-    { "say": "At the exact center, gravity pulls every way equally.", "kind": "cutaway", "bg": "#0a2262",
-      "rings": [
-        { "r": 1, "color": "#f59e0b" },
-        { "r": 0.5, "color": "#fbbf24" },
-        { "r": 0.19, "color": "#fde68a" }
-      ],
-      "stat": { "text": "0 g", "label": "NET GRAVITY" } },
-
-    { "say": "It's weightless, yet moving almost eight kilometers per second.", "kind": "hero", "bg": "#040b26",
-      "from": { "glow": 0.9, "shake": 0 }, "to": { "glow": 1, "shake": 0.4 },
-      "bench": false, "ground": false, "handheld": false,
-      "stat": { "from": 0, "value": 7.9, "decimals": 1, "suffix": " km/s", "label": "SPEED", "count": 2.2 } },
-
-    { "say": "Its momentum carries it straight through!", "kind": "hero", "bg": "#0d3f8f",
-      "from": { "glow": 1, "shake": 0.4 }, "to": { "glow": 0.7, "shake": 0.9 },
-      "bench": false, "ground": false,
-      "cam": { "from": { "pos": [0, 0, 3.0], "look": [0, 0, 0], "fov": 40 },
-               "to":   { "pos": [0, 0, 3.9], "look": [0, 0, 0], "fov": 30 } } },
-
-    { "say": "It shoots out the other side of Earth.", "kind": "hero", "bg": "#1a82d6",
-      "from": { "glow": 0.7, "shake": 0.9 }, "to": { "glow": 0.1, "shake": 0.2 },
-      "bench": false, "ground": false, "orbit": { "from": 90, "to": 0 } },
-
-    { "say": "In a simplified Earth, that trip takes about forty-two minutes.", "kind": "hero", "bg": "#14a3ea",
-      "from": { "glow": 0.1, "shake": 0.2 }, "to": { "glow": 0, "shake": 0 },
-      "bench": false, "ground": false, "handheld": false,
-      "stat": { "from": 0, "value": 42, "suffix": " min", "label": "ONE WAY", "count": 2.4 } },
-
-    { "say": "Then it falls back, again and again.", "kind": "hero", "bg": "#1566b8",
-      "from": { "glow": 0, "shake": 0 }, "to": { "glow": 0.3, "shake": 0.6 },
-      "bench": false, "ground": false, "orbit": { "from": 0, "to": 180 } },
-
-    { "say": "That's one giant, planet-sized swing, powered by gravity alone.", "kind": "zoomout", "bg": "#040b26",
-      "refs": [ { "kind": "earth", "radius": 6, "pos": [0, -1, -14], "spin": 0.1, "atmo": "#7ec8ff", "atmoThickness": 0.016 } ] }
+    {"say": "What if you dropped a ball through a hole in Earth?", "kind": "earthcut", "bg": "#14a3ea", "ball": {"from": 1.27, "to": 1.0, "ease": "in"}, "arrows": {"g": true}, "cam": {"from": {"pos": [0, 0.66, 6.6], "look": [0, 0.66, 0]}, "to": {"pos": [0, 0.72, 6.1], "look": [0, 0.72, 0]}}, "stat": {"text": "12,742 km", "label": "EARTH'S DIAMETER"}},
+    {"say": "At first, it falls faster and faster.", "kind": "tunnel", "layer": {"from": 0, "to": 0}, "speed": {"from": 5, "to": 20}, "fov": {"from": 42, "to": 58}, "heat": 0, "shake": 0.2},
+    {"say": "Soon, it plunges through Earth's rocky crust.", "kind": "tunnel", "layer": {"from": 0, "to": 0.85}, "speed": {"from": 20, "to": 26}, "fov": {"from": 58, "to": 62}, "heat": {"from": 0, "to": 0.15}, "roll": {"from": 0, "to": 8}, "shake": 0.35},
+    {"say": "Deeper, the mantle is hot enough to flow.", "kind": "tunnel", "layer": {"from": 0.85, "to": 1.2}, "speed": {"from": 26, "to": 30}, "fov": {"from": 62, "to": 60}, "heat": {"from": 0.15, "to": 0.45}, "roll": {"from": 8, "to": -6}, "shake": 0.45, "stat": {"from": 1000, "value": 3000, "suffix": " °C", "label": "MANTLE HEAT", "count": 2}},
+    {"say": "Then comes the outer core, an ocean of liquid metal.", "kind": "tunnel", "layer": {"from": 1.2, "to": 2}, "speed": {"from": 30, "to": 34}, "fov": {"from": 60, "to": 66}, "heat": {"from": 0.45, "to": 0.75}, "roll": {"from": -6, "to": 0}, "shake": 0.6},
+    {"say": "It's about five thousand degrees Celsius there.", "kind": "tunnel", "layer": {"from": 2, "to": 2.3}, "speed": {"from": 34, "to": 38}, "fov": {"from": 66, "to": 70}, "heat": {"from": 0.75, "to": 1}, "shake": 0.9, "stat": {"from": 3000, "value": 5000, "prefix": "about ", "suffix": " °C", "label": "OUTER CORE", "count": 2}},
+    {"say": "Near the center, gravity starts to fade.", "kind": "earthcut", "bg": "#0a2262", "ball": {"from": 0.55, "to": 0.12, "ease": "quarter"}, "heat": {"from": 1, "to": 0.9}, "arrows": {"g": true}, "follow": 0.9, "cam": {"from": {"pos": [0, 0, 3.6], "look": [0, 0, 0]}, "to": {"pos": [0, 0, 1.5], "look": [0, 0, 0]}}},
+    {"say": "At the exact center, gravity pulls every way equally.", "kind": "earthcut", "bg": "#040b26", "ball": {"from": 0.1, "to": 0, "ease": "quarter"}, "heat": 0.9, "arrows": {"g": true, "ring": {"from": 0, "to": 1}}, "follow": 1, "cam": {"from": {"pos": [0, 0, 1.5], "look": [0, 0, 0]}, "to": {"pos": [0, 0, 0.95], "look": [0, 0, 0]}}, "stat": {"text": "0 g", "label": "NET GRAVITY"}},
+    {"say": "It's weightless, yet moving almost eight kilometers per second.", "kind": "tunnel", "layer": {"from": 2.6, "to": 3}, "speed": {"from": 36, "to": 42}, "fov": {"from": 68, "to": 74}, "heat": 1, "shake": 0.5, "stat": {"from": 0, "value": 7.9, "decimals": 1, "suffix": " km/s", "label": "SPEED", "count": 2.2}},
+    {"say": "Its momentum carries it straight through!", "kind": "earthcut", "bg": "#0d3f8f", "ball": {"from": 0.0, "to": -0.55, "ease": "quarterOut"}, "heat": {"from": 0.9, "to": 0.7}, "arrows": {"g": true, "ring": {"from": 1, "to": 0}}, "follow": 0.9, "cam": {"from": {"pos": [0, 0, 1.2], "look": [0, 0, 0]}, "to": {"pos": [0, 0, 3.0], "look": [0, 0, 0]}}},
+    {"say": "It shoots out the other side of Earth.", "kind": "earthcut", "bg": "#1a82d6", "ball": {"from": -0.55, "to": -1.0, "ease": "quarterOut"}, "heat": {"from": 0.7, "to": 0.1}, "arrows": {"g": true}, "follow": 0.6, "cam": {"from": {"pos": [0, -0.3, 3.4], "look": [0, -0.3, 0]}, "to": {"pos": [0, -0.2, 8.2], "look": [0, -0.2, 0]}}},
+    {"say": "In a simplified Earth, that trip takes about forty-two minutes.", "kind": "earthcut", "bg": "#14a3ea", "ball": {"from": -1.0, "to": -0.97}, "heat": 0, "trace": {"from": 0, "to": 1}, "arrows": {"g": true}, "cam": {"from": {"pos": [0, 0.1, 7.4], "look": [0, 0.1, 0]}, "to": {"pos": [0, 0.3, 8.0], "look": [0, 0.3, 0]}}, "stat": {"from": 0, "value": 42, "suffix": " min", "label": "ONE WAY", "count": 1.4}},
+    {"say": "Then it falls back, again and again.", "kind": "earthcut", "bg": "#1566b8", "swing": {"amp": 1, "cycles": 1.5, "phase": 180}, "heat": {"from": 0, "to": 0.35}, "cam": {"from": {"pos": [0, 0.3, 8.0], "look": [0, 0.3, 0]}, "to": {"pos": [0, 0.3, 8.8], "look": [0, 0.3, 0]}}},
+    {"say": "That's one giant, planet-sized swing, powered by gravity alone.", "kind": "earthcut", "bg": "#040b26", "stars": 220, "swing": {"amp": 1, "cycles": 1, "phase": 0}, "heat": {"from": 0.35, "to": 0.2}, "cam": {"from": {"pos": [0, 0.3, 9.6], "look": [0, 0.3, 0]}, "to": {"pos": [0, 0.45, 15], "look": [0, 0.4, 0]}}}
   ],
-  "note": "IDEALISED THOUGHT EXPERIMENT. Hero is a steel ball (renderer cannot draw people). Sources: Klotz, 'The Gravity Tunnel in a Non-Uniform Earth' (arxiv.org/abs/1308.1342): 42 min for a uniform-density Earth (42 min 12 s), but about 38 min (38 min 11 s) for real Earth using the PREM seismic model; assumes evacuated frictionless tunnel, non-rotating Earth. With air drag the ball would settle at the centre, not swing forever (arxiv.org/abs/1606.01852). Layers/temps: outer core about 4,500-5,500 C (open.maricopa.edu/hazards/chapter/2-1-the-earth-inside-and-out; edu.rsc.org), inner core about 5,200 C (education.nationalgeographic.org/resource/core), mantle about 1,000-3,700 C depending on source and depth (brainscape/maricopa), mantle about 2,900 km thick, mantle-core boundary at about 2,890 km. Cutaway ring radii: core-mantle boundary 3480/6371 = 0.546, inner core 1220/6371 = 0.19; crust ring is exaggerated for visibility. Speed at centre = sqrt(g*R) = sqrt(9.8 * 6.371e6) = about 7.9 km/s (own calculation, uniform-density or constant-g model). Earth diameter 12,742 km (mean). Real-Earth gravity stays roughly constant (peaks near 10.7 m/s2 at the core-mantle boundary) before falling to zero at the centre, so 'starts to fade' applies only near the centre."
+  "note": "IDEALISED THOUGHT EXPERIMENT. Hero is a steel ball (renderer cannot draw people). Sources: Klotz, 'The Gravity Tunnel in a Non-Uniform Earth' (arxiv.org/abs/1308.1342): 42 min for a uniform-density Earth (42 min 12 s), but about 38 min (38 min 11 s) for real Earth using the PREM seismic model; assumes evacuated frictionless tunnel, non-rotating Earth. With air drag the ball would settle at the centre, not swing forever (arxiv.org/abs/1606.01852). Layers/temps: outer core about 4,500-5,500 C (open.maricopa.edu/hazards/chapter/2-1-the-earth-inside-and-out; edu.rsc.org), inner core about 5,200 C (education.nationalgeographic.org/resource/core), mantle about 1,000-3,700 C depending on source and depth, mantle about 2,900 km thick, mantle-core boundary at about 2,890 km. Cutaway ring radii: core-mantle boundary 3480/6371 = 0.546, inner core 1220/6371 = 0.19; crust ring and tunnel width are exaggerated for visibility. Speed at centre = sqrt(g*R) = sqrt(9.8 * 6.371e6) = about 7.9 km/s (own calculation, uniform-density model). Gravity arrows follow the uniform-density model (length proportional to distance from centre inside Earth, inverse-square outside); real Earth's gravity stays near 9.8-10.7 m/s2 down to the core-mantle boundary before falling to zero at the centre. In the tunnel shots the layer colours and speeds are illustrative, not to scale: a real ball would take roughly 20 minutes to reach the centre. The ball reaches the far surface and stops momentarily (frictionless model), it does not fly beyond it."
 }
