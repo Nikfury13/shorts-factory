@@ -4,12 +4,14 @@
 // with big on-screen numbers and a scale twist at the end. Everything is driven by a spec (src/spec.js,
 // written by plan.py from spec.json + the voiceover's word timings), so a new short needs no new 3D code.
 //
-// Shot kinds:  hero | micro | cutaway | fuse | zoomout   (see SKILL.md for every field)
+// Shot kinds:  hero | micro | cutaway | fuse | zoomout | tunnel | earthcut   (see SKILL.md for every field;
+//              tunnel and earthcut live in journey.js)
 import * as THREE from 'three';
 import { materials } from './materials.js';
 import { glowSprite } from './props.js';
 import { rng } from './textures.js';
 import { lerp, smooth, easeOut, easeInOut, range, clamp, cam, place, shake } from './anim.js';
+import { journeyBuilders } from './journey.js';
 
 const EASE = { smooth, easeOut, easeInOut, linear: x => clamp(x) };
 const BENCH_Y = 0.62; // height of the bench top above the floor
@@ -430,7 +432,7 @@ function zoomoutShot(spec, SPEC, dur) {
   };
 }
 
-const BUILDERS = { hero: heroShot, micro: microShot, cutaway: cutawayShot, fuse: fuseShot, zoomout: zoomoutShot };
+const BUILDERS = { hero: heroShot, micro: microShot, cutaway: cutawayShot, fuse: fuseShot, zoomout: zoomoutShot, ...journeyBuilders({ flatStage, hideGround }) };
 
 // Turns the spec (shots with start/end already filled in by plan.py) into the exports main.js expects.
 export function compile(SPEC) {
