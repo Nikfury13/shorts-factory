@@ -1,0 +1,11 @@
+node_modules/
+engine/node_modules
+kit/node_modules
+kit/.venv/
+kit/models/
+engine/audio/
+engine/src/spec.js
+engine/spec.json
+engine/script.json
+engine/script_for_elevenlabs.txt
+out/

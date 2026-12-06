@@ -1,0 +1,59 @@
+{
+  "title": "What happens if a paper plane keeps flying higher?",
+  "use_transcript": true,
+  "bg": "#14a3ea",
+  "hero": { "kind": "plane", "size": 1.1 },
+  "tail": 0.8,
+  "shots": [
+    {
+      "say": "What happens if a paper plane keeps flying higher?",
+      "kind": "hero", "bench": false, "ground": false,
+      "from": { "pitch": 8, "yaw": -34 }, "to": { "pitch": 14, "yaw": -24 },
+      "stat": { "text": "0 km", "label": "ALTITUDE" }
+    },
+    {
+      "say": "On Everest, the air is already three times thinner.",
+      "kind": "hero", "bench": false, "ground": false, "bg": "#1a82d6",
+      "from": { "pitch": 14, "yaw": -30 }, "to": { "pitch": 20, "yaw": -22 },
+      "stat": { "from": 0, "value": 8.8, "decimals": 1, "suffix": " km", "label": "EVEREST: AIR 3x THINNER", "count": 1.6 }
+    },
+    {
+      "say": "At airliner height, thin air gives its wings far less to push on.",
+      "kind": "hero", "bench": false, "ground": false, "bg": "#1566b8",
+      "from": { "pitch": 20, "yaw": -26 }, "to": { "pitch": 26, "yaw": -34 },
+      "stat": { "from": 8.8, "value": 11, "decimals": 1, "suffix": " km", "label": "AIRLINER CRUISE", "count": 1.4 }
+    },
+    {
+      "say": "Balloons have carried paper planes thirty-five kilometres up...",
+      "kind": "hero", "bench": false, "ground": false, "bg": "#0d3f8f",
+      "from": { "pitch": 26, "yaw": -34 }, "to": { "pitch": 32, "yaw": -26 },
+      "stat": { "from": 11, "value": 35, "suffix": " km", "label": "BALLOON RECORD", "count": 2 }
+    },
+    {
+      "say": "Release one at the space station, four hundred kilometres up...",
+      "kind": "hero", "bench": false, "ground": false, "bg": "#0a2262", "handheld": false,
+      "from": { "pitch": 4, "yaw": -30 }, "to": { "pitch": 0, "yaw": -20 },
+      "orbit": { "from": 0, "to": 18 },
+      "stat": [
+        { "from": 35, "value": 400, "suffix": " km", "label": "SPACE STATION", "count": 1.6, "hold": 3.2 },
+        { "text": "7.8 km/s", "label": "ORBITAL SPEED", "delay": 3.4 }
+      ]
+    },
+    {
+      "say": "Within days it sinks, glows, and burns up...",
+      "kind": "hero", "bench": false, "ground": false, "bg": "#2a0f3a", "ease": "easeIn",
+      "from": { "pitch": -10, "yaw": -30, "glow": 0, "burn": 0, "shake": 0.1 },
+      "to": { "pitch": -42, "yaw": -18, "glow": 1, "burn": 0.85, "shake": 1.3 },
+      "pulse": 1,
+      "stat": { "from": 400, "value": 100, "suffix": " km", "label": "SINKING AND BURNING", "count": 4 }
+    },
+    {
+      "say": "Up there, all the air a paper plane needs is a thin blue skin.",
+      "kind": "zoomout", "bg": "#040b26",
+      "heroState": { "pitch": 6, "yaw": -30 },
+      "refs": [ { "kind": "earth", "radius": 9, "pos": [0, -9.7, -2], "spin": 0.03, "atmo": "#5cc8ff", "atmoThickness": 0.016 } ],
+      "cam": { "from": { "pos": [0, 0.05, 2.2], "look": [0, 0, 0], "fov": 30 }, "to": { "pos": [0, 1.2, 11], "look": [0, -1.2, -2], "fov": 30 } },
+      "stat": { "text": "~100 km", "label": "THE AIR, TO SCALE" }
+    }
+  ]
+}

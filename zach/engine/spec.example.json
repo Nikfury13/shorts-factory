@@ -1,0 +1,148 @@
+{
+  "title": "What happens if you keep heating a sealed bottle of water?",
+  "bg": "#14a3ea",
+  "hero": {
+    "kind": "bottle",
+    "liquid": "#6cc4ff"
+  },
+  "tail": 0.8,
+  "shots": [
+    {
+      "say": "What happens if you heat a sealed steel bottle of water?",
+      "kind": "hero",
+      "from": {
+        "fill": 0.3,
+        "glow": 0
+      },
+      "to": {
+        "fill": 0.3,
+        "glow": 0.15
+      },
+      "stat": {
+        "from": 20,
+        "value": 374,
+        "suffix": " °C",
+        "label": "KEEP HEATING",
+        "count": 2.5
+      }
+    },
+    {
+      "say": "At one hundred degrees it boils, and the steam pressure matches the air around it.",
+      "kind": "hero",
+      "from": {
+        "fill": 0.3,
+        "glow": 0.15,
+        "boil": 1
+      },
+      "to": {
+        "fill": 0.28,
+        "glow": 0.3,
+        "boil": 2
+      },
+      "stat": {
+        "text": "× 1",
+        "label": "AIR PRESSURE"
+      }
+    },
+    {
+      "say": "At two hundred degrees the molecules race around, and the pressure is fifteen times higher.",
+      "kind": "micro",
+      "speed": 2,
+      "stat": {
+        "prefix": "× ",
+        "from": 1,
+        "value": 15,
+        "label": "AIR PRESSURE",
+        "count": 1.2
+      }
+    },
+    {
+      "say": "By three hundred the bottle bulges, at eighty five times the pressure.",
+      "kind": "hero",
+      "from": {
+        "fill": 0.27,
+        "glow": 0.45,
+        "swell": 0
+      },
+      "to": {
+        "fill": 0.27,
+        "glow": 0.7,
+        "swell": 0.8,
+        "shake": 1
+      },
+      "pulse": 1,
+      "stat": {
+        "prefix": "× ",
+        "from": 15,
+        "value": 85,
+        "label": "AIR PRESSURE",
+        "count": 1.2
+      }
+    },
+    {
+      "say": "At three hundred seventy four degrees, and two hundred eighteen times the pressure, it changes.",
+      "kind": "cutaway",
+      "rings": [
+        {
+          "r": 1,
+          "color": "#8e3b12"
+        },
+        {
+          "r": 0.7,
+          "color": "#e8741c"
+        },
+        {
+          "r": 0.42,
+          "color": "#ffc02e"
+        },
+        {
+          "r": 0.2,
+          "color": "#fff3a0"
+        }
+      ],
+      "stat": {
+        "prefix": "× ",
+        "from": 85,
+        "value": 218,
+        "label": "AIR PRESSURE",
+        "count": 1.4
+      }
+    },
+    {
+      "say": "The water is neither liquid nor gas, and that's the pressure two kilometres down in the ocean.",
+      "kind": "zoomout",
+      "heroState": {
+        "fill": 1,
+        "glow": 1
+      },
+      "refs": [
+        {
+          "kind": "sphere",
+          "color": "#1d5fc0",
+          "radius": 3.0,
+          "pos": [
+            -3.6,
+            0.6,
+            -9
+          ],
+          "spin": 0
+        },
+        {
+          "kind": "earth",
+          "radius": 5.5,
+          "pos": [
+            5.5,
+            2.4,
+            -22
+          ],
+          "spin": 0.05
+        }
+      ],
+      "stat": {
+        "text": "2 km DEEP",
+        "label": "OCEAN PRESSURE"
+      }
+    }
+  ],
+  "note": "EXAMPLE ONLY. Verify every fact and number before publishing a real short: water's critical point is about 374 C and 218 atm, and steam-table pressures are approximate."
+}

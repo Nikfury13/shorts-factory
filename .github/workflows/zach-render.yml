@@ -1,0 +1,161 @@
+name: Render 3D Short (Zach style)
+
+# Renders the three.js "what if" shorts (the /zach-d-films skill) with the voiceover you recorded.
+#   1. A job folder zach/jobs/<name>/ holds spec.json (Claude commits this).
+#   2. You add the ElevenLabs audio to the same folder (github.com > Add file > Upload files), e.g. vo.mp3.
+#   3. That push starts this workflow. Pictures come first (Artifacts > stills), then the finished MP4 (Releases).
+# Re-run any time: Actions > Render 3D Short > Run workflow > job = <name>.
+
+on:
+  push:
+    branches: [main]
+    paths: ["zach/jobs/**"]
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Folder name under zach/jobs (needs spec.json + an audio file inside)"
+        required: true
+      fps:
+        description: "Frames per second (30 is standard; 24 renders about 20% faster)"
+        required: false
+        default: "30"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zach-render
+  cancel-in-progress: false
+
+jobs:
+  pick:
+    runs-on: ubuntu-24.04
+    outputs:
+      jobs: ${{ steps.pick.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Which job folders are ready?
+        id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_JOB: ${{ github.event.inputs.job }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            names="$INPUT_JOB"
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            names=$(git diff --name-only "$BEFORE" "$AFTER" -- zach/jobs | awk -F/ 'NF>=4{print $3}' | sort -u)
+          else
+            names=$(git show --name-only --pretty= "$AFTER" -- zach/jobs | awk -F/ 'NF>=4{print $3}' | sort -u)
+          fi
+          ready=""
+          for n in $names; do
+            [[ "$n" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "::warning::skipping folder name $n (use letters, digits, - _ . only)"; continue; }
+            d="zach/jobs/$n"
+            [ -f "$d/spec.json" ] || { echo "::notice::$n has no spec.json yet"; continue; }
+            if ls "$d" | grep -qiE '\.(mp3|wav|m4a|aac|ogg|opus|flac)$'; then ready="$ready $n"
+            else echo "::notice::$n is waiting for its voiceover. Upload the audio file (for example vo.mp3) into zach/jobs/$n on GitHub and rendering starts by itself."; fi
+          done
+          json=$(printf '%s\n' $ready | jq -R -s -c 'split("\n") | map(select(length>0))')
+          echo "jobs=$json" >> "$GITHUB_OUTPUT"
+          echo "ready: $json"
+
+  render:
+    needs: pick
+    if: needs.pick.outputs.jobs != '[]' && needs.pick.outputs.jobs != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJson(needs.pick.outputs.jobs) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FPS: ${{ github.event.inputs.fps || '30' }}
+      GL: swiftshader
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: System packages
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg jq curl bzip2 fonts-dejavu-core
+
+      - name: Three.js, Playwright and Chromium
+        working-directory: zach/kit
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Word-timing model cache
+        id: models
+        uses: actions/cache@v4
+        with:
+          path: zach/kit/models
+          key: parakeet-tdt-0.6b-v2-int8
+
+      - name: Download word-timing model (first run only)
+        if: steps.models.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p zach/kit/models
+          curl --fail --location --retry 4 -o zach/kit/models/p.tar.bz2 \
+            https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2
+          tar xjf zach/kit/models/p.tar.bz2 -C zach/kit/models
+          rm zach/kit/models/p.tar.bz2
+          ls zach/kit/models
+
+      - name: Python packages for word timings
+        run: |
+          python -m venv zach/kit/.venv
+          zach/kit/.venv/bin/pip install --quiet numpy sherpa-onnx
+
+      - name: Prepare (audio, word timings, shot plan)
+        run: bash zach/scripts/render_job.sh "${{ matrix.job }}" prep
+
+      - name: Stills, one per shot
+        run: bash zach/scripts/render_job.sh "${{ matrix.job }}" stills
+
+      - name: Upload stills now (look at these while the video renders)
+        uses: actions/upload-artifact@v4
+        with:
+          name: stills-${{ matrix.job }}
+          path: |
+            zach/out/${{ matrix.job }}/stills
+            zach/out/${{ matrix.job }}/plan.txt
+          retention-days: 14
+
+      - name: Render the video
+        run: bash zach/scripts/render_job.sh "${{ matrix.job }}" video
+
+      - name: Add the voiceover and check the file
+        run: bash zach/scripts/render_job.sh "${{ matrix.job }}" finish
+
+      - name: Upload the finished video
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-${{ matrix.job }}
+          path: |
+            zach/out/${{ matrix.job }}/${{ matrix.job }}.mp4
+            zach/out/${{ matrix.job }}/sheet.jpg
+            zach/out/${{ matrix.job }}/qc.json
+          retention-days: 14
+
+      - name: Publish a release
+        run: |
+          tag="zach-${{ matrix.job }}-${{ github.run_id }}"
+          d="zach/out/${{ matrix.job }}"
+          gh release create "$tag" "$d/${{ matrix.job }}.mp4" "$d/sheet.jpg" "$d/qc.json" \
+            --title "${{ matrix.job }}" --notes "$(cat "$d/meta.txt")"
+          { echo "## Your 3D Short is ready"; echo; echo "${{ github.server_url }}/${{ github.repository }}/releases/tag/$tag"; echo; cat "$d/qc.json"; } >> "$GITHUB_STEP_SUMMARY"

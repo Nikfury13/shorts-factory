@@ -1,0 +1,10 @@
+{
+  "name": "zach-films-kit",
+  "private": true,
+  "description": "Node packages the 3D Shorts renderer needs. Installed on the GitHub runner by .github/workflows/zach-render.yml.",
+  "dependencies": {
+    "@fontsource/montserrat": "5.1.0",
+    "playwright": "1.49.1",
+    "three": "0.169.0"
+  }
+}
